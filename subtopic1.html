@@ -274,48 +274,49 @@
 
   <!-- ===== FOOTER - SHARED. Copy EXACTLY into your page. Owner: AMEENA =====
        Credits: add the source of every image/media you use on YOUR page to the list below. -->
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-md-3 pe-md-4">
-          <h2>StudyVerse</h2>
-          <p>Your world of focus and balance. A student project for IT6012 Web Fundamentals.</p>
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="home.html"><span class="brand-mark" aria-hidden="true"></span>StudyVerse</a>
+          <p class="footer-about">Your world of focus and balance. A student project for IT6012 Web Fundamentals.</p>
         </div>
-        <div class="col-md-3">
-
-          <h2>Quick links</h2>
-
-          <ul>
+        <nav aria-label="Quick links">
+          <h2 class="footer-title">Quick links</h2>
+          <ul class="footer-links">
             <li><a href="home.html">Home</a></li>
             <li><a href="subtopic1.html">Plan Your Studies</a></li>
-            <li><a href="subtopic2.html">Focus & Recharge</a></li>
+            <li><a href="subtopic2.html">Focus &amp; Recharge</a></li>
             <li><a href="subtopic3.html">Study Spot Finder</a></li>
           </ul>
-
-        </div>
-
-        <div class="col-md-3">
-
-          <h2>Documents</h2>
-
-          <ul>
-            <li><a href="planning-design.html">Planning & Design</a></li>
-            <li><a href="reflection-ai-report.html">Reflection & AI Report</a></li>
+        </nav>
+        <nav aria-label="Documents">
+          <h2 class="footer-title">Documents</h2>
+          <ul class="footer-links">
+            <li><a href="planning-design.html">Planning &amp; Design</a></li>
+            <li><a href="reflection-ai-report.html">Reflection &amp; AI Report</a></li>
             <li><a href="overview.html">Overview</a></li>
           </ul>
-
-        </div>
-        <div class="col-md-3">
-          <h2>Credits</h2>
-          <ul>
-            <li>Built with <a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5</a></li>
-            <li>Fonts: <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></li>
-            <!-- ALL: add image credits here, e.g. <li>Photo: Name / Unsplash</li> -->
+        </nav>
+        <!-- CONTACT DETAILS - same on all 7 pages. AMEENA: replace the example details with the team's real ones. -->
+        <div>
+          <h2 class="footer-title">Contact us</h2>
+          <ul class="footer-contact-list">
+            <li><span>Email</span><a href="mailto:studyverse.team@gmail.com">studyverse.team@example.com</a></li>
+            <li><span>Phone</span><a href="tel:+97300000000">+973 33322245</a></li>
+            <li><span>Location</span>Bahrain Polytechnic, Isa Town, Kingdom of Bahrain</li>
           </ul>
         </div>
       </div>
       <hr>
-      <p class="mb-0 small">&copy; 2026 StudyVerse Group. All rights reserved. Student project, not a real service.</p>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 StudyVerse Group. Student project, not a real service.</p>
+        <ul class="footer-credits">
+          <li>Built with <a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5</a></li>
+          <li>Fonts: <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></li>
+          <!-- ALL: add image credits here, e.g. <li>Photo: Name / Unsplash</li> -->
+        </ul>
+      </div>
     </div>
   </footer>
 
@@ -348,4 +349,3 @@
   <script src="js/planner.js"></script>
 </body>
 </html>
-0

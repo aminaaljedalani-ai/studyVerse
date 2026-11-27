@@ -147,4 +147,23 @@ a.sv-card:hover { transform: rotate(-1.2deg) translateY(-4px); }
 .welcome-toast.show { opacity: 1; transform: rotate(1.5deg); }
 .welcome-toast::before { content: ""; position: absolute; top: -13px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--pop); border: 3px solid var(--edge); }
 
+.site-footer { background: var(--desk); border-top: 3px solid var(--ink-line); color: var(--text); padding: 3.5rem 0 1.75rem; margin-top: 4rem; font-size: 1.1rem; }
+.site-footer a { color: var(--text); text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.6fr; gap: 2rem 3rem; }
+@media (max-width: 991.98px) { .site-footer .footer-grid { grid-template-columns: 1fr 1fr; } .site-footer .footer-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 575.98px) { .site-footer .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-head); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--ink-line) !important; margin-bottom: .9rem; }
+.footer-about { font-size: 1.05rem; line-height: 1.5; max-width: 34ch; margin: 0; }
+.footer-title { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: var(--ink-line); margin: 0 0 .9rem; }
+.footer-links, .footer-contact-list, .footer-credits { list-style: none; padding: 0; margin: 0; }
+.footer-links, .footer-contact-list { font-size: 1.05rem; line-height: 1.4; }
+.footer-links li { margin-bottom: .55rem; }
+.footer-contact-list li { display: flex; gap: .9rem; margin-bottom: .55rem; overflow-wrap: anywhere; }
+.footer-contact-list span { flex: 0 0 4.6rem; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1.3; color: var(--ink-line); }
+.site-footer hr { border-color: var(--ink-line); opacity: .4; border-top-style: dashed; margin: 2.25rem 0 1.25rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: .95rem; color: var(--muted); }
+.footer-bottom p { color: var(--muted); }
+.footer-credits { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
