@@ -146,6 +146,599 @@
   font-size: 1.15rem;
   background: var(--note);
 }
+/* site map (section 3) */
+.sitemap {
+  --sm-gap: 1.25rem;
+  --sm-line: 3px;
+  margin-top: 1rem;
+}
+
+.sitemap .sv-card {
+  height: auto;
+  padding: 1.4rem 1rem .9rem;
+  text-align: center;
+}
+
+.sitemap h3 {
+  font-size: 1.6rem;
+  margin-bottom: .1rem;
+}
+
+.sitemap-file {
+  margin: 0 auto;
+  font-size: 1rem;
+  opacity: .8;
+}
+
+.sitemap-list {
+  margin: .6rem 0 0;
+  padding: .5rem 0 0;
+  list-style: none;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+  border-top: 2px dashed var(--edge);
+}
+
+.sitemap-list li::before {
+  content: "\2022";
+  margin-right: .4rem;
+  color: var(--accent);
+}
+
+.sitemap-list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+
+.sitemap-home {
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.sitemap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sm-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sitemap-label {
+  margin: 2rem auto .9rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.sitemap-shared {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  padding: .6rem 1rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px dashed var(--edge);
+  border-radius: 12px;
+}
+
+/* connecting lines (only when the pages sit side by side) */
+@media (min-width: 768px) {
+  .sitemap-home::after {
+    content: "";
+    display: block;
+    width: var(--sm-line);
+    height: 22px;
+    margin: 0 auto;
+    background: var(--edge);
+  }
+
+  .sitemap-tree {
+    padding-top: 22px;
+  }
+
+  .sitemap-tree::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc((100% - 2 * var(--sm-gap)) / 6);
+    right: calc((100% - 2 * var(--sm-gap)) / 6);
+    height: var(--sm-line);
+    background: var(--edge);
+  }
+
+  .sitemap-tree > li {
+    position: relative;
+  }
+
+  .sitemap-tree > li::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: var(--sm-line);
+    height: 22px;
+    margin-left: calc(var(--sm-line) / -2);
+    background: var(--edge);
+  }
+}
+
+/* phones: one column, no lines */
+@media (max-width: 767px) {
+  .sitemap-row {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .sitemap-home {
+    margin-bottom: 1.6rem;
+  }
+}
+/* user journey map (section 4) */
+.journey-persona {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 600px;
+  height: auto;
+  margin: 1rem auto 0;
+  padding: 1rem 1.2rem;
+}
+
+.journey-persona svg {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+.journey-persona h3 {
+  font-size: 1.7rem;
+  margin-bottom: .2rem;
+}
+
+.journey-persona p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.journey-wrap {
+  position: relative;
+}
+
+.journey-board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4.5rem 1.1rem;
+  margin: 0;
+  padding: 3.5rem 0 0;
+  list-style: none;
+}
+
+.journey-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.journey-stage {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  padding: 2.4rem 1rem 1rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.journey-stage::before {
+  display: none; /* no pin: the icon sits on the trail instead */
+}
+
+.journey-stage:nth-child(odd)  { transform: rotate(-1.2deg); }
+.journey-stage:nth-child(even) { transform: rotate(1deg); }
+
+.journey-tape {
+  position: absolute;
+  top: -3px;
+  left: 14px;
+  width: 58px;
+  height: 15px;
+  opacity: .8;
+  transform: rotate(-6deg);
+}
+
+.journey-badge {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-left: -31px;
+  background: var(--surface);
+  border: 3px solid var(--edge);
+  border-radius: 50%;
+}
+
+.journey-badge svg {
+  width: 38px;
+  height: 38px;
+}
+
+.journey-icon {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.journey-num {
+  position: absolute;
+  top: -56px;
+  left: calc(50% + 20px);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2.5px solid var(--edge);
+  border-radius: 50%;
+}
+
+.journey-stage h3 {
+  font-size: 1.6rem;
+  margin-bottom: .1rem;
+}
+
+.journey-page {
+  margin: 0 0 .5rem;
+  font-size: 1rem;
+  opacity: .8;
+}
+
+/* screenshot frame: shows "coming soon" until the image exists */
+.journey-shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 130px;
+  margin-bottom: .6rem;
+  overflow: hidden;
+  font-size: 1rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+}
+
+.journey-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.journey-shot .shot-dark { display: none; }
+[data-bs-theme="dark"] .journey-shot .shot-light { display: none; }
+[data-bs-theme="dark"] .journey-shot .shot-dark  { display: block; }
+
+.journey-stage p {
+  margin: 0;
+  color: var(--text);
+}
+
+.journey-row {
+  margin-top: .5rem !important;
+  padding-top: .5rem;
+  border-top: 2px dashed var(--edge);
+}
+
+.journey-row strong {
+  font-family: var(--font-head);
+  color: var(--ink-line);
+}
+
+/* desktop: 3 x 2 board that snakes back, with the trail */
+@media (min-width: 992px) {
+  .journey-board {
+    grid-template-columns: repeat(3, 1fr);
+    padding-right: 2.5rem; /* lane for the trail's turn */
+  }
+
+  .journey-stage-1 { grid-column: 1; grid-row: 1; }
+  .journey-stage-2 { grid-column: 2; grid-row: 1; }
+  .journey-stage-3 { grid-column: 3; grid-row: 1; }
+  .journey-stage-4 { grid-column: 3; grid-row: 2; }
+  .journey-stage-5 { grid-column: 2; grid-row: 2; }
+  .journey-stage-6 { grid-column: 1; grid-row: 2; }
+}
+
+@media (max-width: 991px) {
+  .journey-trail { display: none; }
+}
+.wf-title {
+  font-size: 1.8rem;
+  margin: 2.2rem 0 .8rem;
+}
+
+.wf-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.wf-fig {
+  margin: 0;
+}
+
+.wf-fig figcaption {
+  margin-top: .3rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.wf-desktop {
+  flex: 1 1 420px;
+  max-width: 560px;
+}
+
+.wf-phone {
+  flex: 0 0 180px;
+}
+
+.wf-dev {
+  padding: 8px;
+  color: var(--edge);
+  background: var(--surface);
+  border: 2.5px solid var(--edge);
+  border-radius: 10px 7px 11px 6px / 7px 11px 6px 10px;
+}
+
+.wf-phone .wf-dev {
+  padding: 12px 7px;
+  border-radius: 20px;
+}
+
+.wf-dev span {
+  display: block;
+}
+
+.wf-nav {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 2px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px dashed currentColor;
+}
+
+.wf-logo { width: 46px; height: 7px; background: currentColor; border-radius: 3px; }
+.wf-pill { width: 120px; height: 12px; border: 1.5px solid currentColor; border-radius: 8px; }
+.wf-ic   { width: 22px; height: 10px; border: 1.5px solid currentColor; border-radius: 4px; }
+
+.wf-hd {
+  height: 9px;
+  margin: 4px 0;
+  background: currentColor;
+  border-radius: 3px;
+}
+
+.wf-ln {
+  height: 3px;
+  margin: 4px 0;
+  background: currentColor;
+  border-radius: 2px;
+  opacity: .45;
+}
+
+.wf-img {
+  margin: 4px 0;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  opacity: .7;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .7px), currentColor 50%, transparent calc(50% + .7px)),
+    linear-gradient(to top left, transparent calc(50% - .7px), currentColor 50%, transparent calc(50% + .7px));
+}
+
+.wf-btns {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0;
+}
+
+.wf-center { justify-content: center; }
+
+.wf-bt {
+  width: 34px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+}
+
+.wf-bt.wf-fill {
+  background: var(--accent);
+}
+
+.wf-bt.wf-wide { width: 64px; }
+
+.wf-row {
+  display: flex !important;
+  gap: 6px;
+  margin: 5px 0;
+}
+
+.wf-row > span { min-width: 0; }
+
+.wf-card {
+  margin: 3px 0;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+}
+
+.wf-tc { text-align: center; }
+
+.wf-lb {
+  margin-bottom: 2px;
+  font-size: .8rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.wf-in {
+  height: 8px;
+  margin: 3px 0;
+  background: var(--surface);
+  border: 1.2px solid currentColor;
+  border-radius: 3px;
+}
+
+.wf-band {
+  margin: 5px -8px;
+  padding: 4px 8px;
+  background: var(--surface-2);
+  border-block: 1.5px dashed currentColor;
+}
+
+.wf-phone .wf-band { margin: 5px -7px; padding: 4px 7px; }
+
+.wf-ft {
+  display: flex !important;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1.5px solid currentColor;
+}
+
+.wf-ft > span { flex: 1; }
+
+.wf-bruno {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  background: var(--accent-2);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+/* mockups (section 6): the real pages, shrunk inside device frames */
+.mock-title {
+  font-size: 1.8rem;
+  margin: 2.2rem 0 .8rem;
+}
+
+.mock-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.mock-fig {
+  margin: 0;
+  text-align: center;
+}
+
+.mock-fig figcaption {
+  margin-top: .4rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.mock-fig figcaption a {
+  margin-left: .4rem;
+}
+
+/* laptop */
+.mock-laptop {
+  flex: 1 1 420px;
+  max-width: 600px;
+}
+
+.mock-laptop .mock-body {
+  padding: 12px 12px 14px;
+  background: var(--desk);
+  border: 3px solid var(--edge);
+  border-radius: 16px 16px 6px 6px;
+}
+
+.mock-laptop .mock-screen {
+  aspect-ratio: 16 / 10;
+}
+
+.mock-base {
+  height: 14px;
+  margin: 0 -18px;
+  background: var(--mug);
+  border: 3px solid var(--edge);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+/* phone */
+.mock-phone {
+  flex: 0 0 200px;
+}
+
+.mock-phone .mock-body {
+  padding: 26px 10px 22px;
+  background: var(--desk);
+  border: 3px solid var(--edge);
+  border-radius: 30px;
+}
+
+.mock-phone .mock-body::before {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 6px;
+  margin: -14px auto 8px;
+  background: var(--edge);
+  border-radius: 3px;
+}
+
+.mock-phone .mock-screen {
+  aspect-ratio: 9 / 19;
+}
+
+/* the screen: the iframe is drawn at full size and scaled down by JavaScript */
+.mock-screen {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+}
+
+.mock-screen iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
   </style>
 </head>
 <body>
@@ -314,7 +907,7 @@
 
           <section class="tab-pane fade" id="s2" role="tabpanel" aria-labelledby="tab-s2" tabindex="0">
             <h2>Requirement Analysis</h2>
-            <!-- content later -->
+            
              
 <p class="lead">What the website must do, and how well it must do it.</p>
 
@@ -359,9 +952,91 @@
 
             <!-- PERSON 2: replace this box with:
                  <img class="img-fluid" src="images/sitemap.png" alt="Site map: Home links to Plan, Focus, Spots and the three document pages"> -->
-            <div class="overview-placeholder">
-              <p class="fs-4">Site map coming soon</p>
-              <p class="small">Diagram supplied by Person 2.</p>
+            <div class="sitemap">
+              <p class="visually-hidden">Site map: the Home page links to three main pages, Plan Your Studies, Focus and Recharge, and Study Spot Finder. The footer links to three document pages. Each page's sections are listed below its name.</p>
+
+              <div class="sitemap-home">
+                <div class="sv-card">
+                  <h3>Home</h3>
+                  <p class="sitemap-file">home.html</p>
+                  <ul class="sitemap-list sitemap-list-inline">
+                    <li>Hero</li>
+                    <li>About</li>
+                    <li>Features</li>
+                    <li>Why StudyVerse</li>
+                    <li>Registration</li>
+                  </ul>
+                </div>
+              </div>
+
+              <ul class="sitemap-row sitemap-tree">
+                <li>
+                  <div class="sv-card">
+                    <h3>Plan Your Studies</h3>
+                    <p class="sitemap-file">subtopic1.html</p>
+                    <ul class="sitemap-list">
+                      <li>Introduction</li>
+                      <li>Study Progress</li>
+                      <li>My Study Planner</li>
+                      <li>Daily Study Goals</li>
+                      <li>Deadline Reminder</li>
+                      <li>Achievements</li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <div class="sv-card">
+                    <h3>Focus &amp; Recharge</h3>
+                    <p class="sitemap-file">subtopic2.html</p>
+                    <ul class="sitemap-list">
+                      <li>Introduction</li>
+                      <li>Today's Progress</li>
+                      <li>Focus Timer</li>
+                      <li>My Study Tasks</li>
+                      <li>Sticky Notes</li>
+                      <li>Bruno's Study Coach</li>
+                      <li>Stress SOS</li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <div class="sv-card">
+                    <h3>Study Spot Finder</h3>
+                    <p class="sitemap-file">subtopic3.html</p>
+                    <ul class="sitemap-list">
+                      <li>Atmosphere modes</li>
+                      <li>Filters + location search</li>
+                      <li>Study spot cards</li>
+                      <li>Show more</li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+
+              <p class="eyebrow sitemap-label">Documents (footer links)</p>
+
+              <ul class="sitemap-row">
+                <li>
+                  <div class="sv-card">
+                    <h3>Planning &amp; Design</h3>
+                    <p class="sitemap-file">planning-design.html</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="sv-card">
+                    <h3>Reflection &amp; AI Report</h3>
+                    <p class="sitemap-file">reflection-ai-report.html</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="sv-card">
+                    <h3>Overview</h3>
+                    <p class="sitemap-file">overview.html &middot; 11 sections</p>
+                  </div>
+                </li>
+              </ul>
+
+              <p class="sitemap-shared">On every page: navbar &middot; footer &middot; login window &middot; light/dark toggle</p>
             </div>
           </section>
 
@@ -372,9 +1047,142 @@
             <hr class="my-4">
 
             <!-- PERSON 2: replace this box with the journey map image (remember the alt text) -->
-            <div class="overview-placeholder">
-              <p class="fs-4">User journey map coming soon</p>
-              <p class="small">Diagram supplied by Person 2.</p>
+             <div class="sv-card no-pin journey-persona">
+              <svg viewBox="0 0 120 120" class="hero-art" aria-hidden="true" focusable="false">
+                <circle class="d-line" style="fill:#c68a52" cx="36" cy="24" r="13"/>
+                <circle cx="36" cy="25" r="6" style="fill:#e8b98a"/>
+                <circle class="d-line" style="fill:#c68a52" cx="84" cy="24" r="13"/>
+                <circle cx="84" cy="25" r="6" style="fill:#e8b98a"/>
+                <ellipse class="d-line" style="fill:#c68a52" cx="60" cy="96" rx="32" ry="20"/>
+                <ellipse cx="60" cy="98" rx="17" ry="12" style="fill:#f1d3a5"/>
+                <path class="d-line" style="fill:var(--accent-2)" d="M36 80 Q60 96 84 80 L88 94 Q60 108 32 94Z"/>
+                <circle class="d-line" style="fill:#c68a52" cx="60" cy="52" r="33"/>
+                <ellipse cx="60" cy="64" rx="15" ry="11.5" style="fill:#f1d3a5"/>
+                <ellipse cx="60" cy="58" rx="5.5" ry="4" style="fill:#3b2a24"/>
+                <path class="d-nofill" d="M60 62 V66 M54 67 Q60 72 66 67" style="stroke:#3b2a24;stroke-width:2.8;stroke-linecap:round"/>
+                <circle cx="46" cy="46" r="5" style="fill:#3b2a24"/>
+                <circle cx="74" cy="46" r="5" style="fill:#3b2a24"/>
+                <circle class="d-red" cx="35" cy="60" r="5" style="opacity:.65"/>
+                <circle class="d-red" cx="85" cy="60" r="5" style="opacity:.65"/>
+              </svg>
+              <div>
+                <h3>Meet Bruno</h3>
+                <p>A university student in Bahrain who keeps missing deadlines and can't focus at home. Follow his first week with StudyVerse.</p>
+              </div>
+            </div>
+
+            <div class="journey-wrap" id="journeyBoard">
+              <svg class="journey-trail" id="journeyTrail" aria-hidden="true" focusable="false"></svg>
+              <ol class="journey-board">
+
+              <li class="sv-card journey-stage journey-stage-1">
+                <span class="journey-tape" style="background:var(--accent)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><circle class="journey-icon" cx="17" cy="17" r="10" style="fill:var(--note)"/><path class="journey-icon" d="M25 25 L34 34"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">1</span>
+                <h3>Discover</h3>
+                <p class="journey-page">Home</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/home1.png" alt="Screenshot of the Home page introduction" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-1-home-dark.png" alt="Screenshot of the Home page introduction in dark mode" onerror="this.remove()">
+                </div>
+                <p>Reads what StudyVerse offers.</p>
+                <p class="journey-row"><strong>Pain point:</strong> study tools spread over many apps</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> everything in one place</p>
+              </li>
+
+              <li class="sv-card journey-stage journey-stage-2">
+                <span class="journey-tape" style="background:var(--accent-2)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><rect class="journey-icon" x="5" y="9" width="30" height="22" rx="4" style="fill:var(--note)"/><circle class="journey-icon" cx="14" cy="19" r="4"/><path class="journey-icon" d="M22 17 H30 M22 23 H28"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">2</span>
+                <h3>Join</h3>
+                <p class="journey-page">Home + login window</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/journey-2-join.png" alt="Screenshot of the registration form" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-2-join-dark.png" alt="Screenshot of the registration form in dark mode" onerror="this.remove()">
+                </div>
+                <p>Registers and logs in.</p>
+                <p class="journey-row"><strong>Pain point:</strong> long sign-up forms</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> 4 fields, clear error messages</p>
+              </li>
+
+              <li class="sv-card journey-stage journey-stage-3">
+                <span class="journey-tape" style="background:var(--pop)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><rect class="journey-icon" x="8" y="7" width="24" height="29" rx="4" style="fill:var(--note)"/><rect class="journey-icon" x="15" y="4" width="10" height="6" rx="2" style="fill:var(--accent)"/><path class="journey-icon" d="M13 18 L16 21 L20 15 M13 28 L16 31 L20 25" style="stroke:var(--accent-2)"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">3</span>
+                <h3>Plan</h3>
+                <p class="journey-page">Plan Your Studies</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/journey-3-plan.png" alt="Screenshot of the My Study Planner form" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-3-plan-dark.png" alt="Screenshot of the My Study Planner form in dark mode" onerror="this.remove()">
+                </div>
+                <p>Adds tasks and due dates, sets a deadline reminder.</p>
+                <p class="journey-row"><strong>Pain point:</strong> forgets deadlines</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> progress bar and days-left reminder</p>
+              </li>
+
+              <li class="sv-card journey-stage journey-stage-4">
+                <span class="journey-tape" style="background:var(--accent)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><circle class="journey-icon" cx="20" cy="21" r="14" style="fill:var(--note)"/><path class="journey-icon" d="M20 12 V21 L27 25"/><circle cx="20" cy="21" r="2.5" style="fill:var(--accent)"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">4</span>
+                <h3>Focus</h3>
+                <p class="journey-page">Focus &amp; Recharge</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/journey-4-focus.png" alt="Screenshot of the Focus Timer" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-4-focus-dark.png" alt="Screenshot of the Focus Timer in dark mode" onerror="this.remove()">
+                </div>
+                <p>Starts a focus timer; uses Stress SOS when overwhelmed.</p>
+                <p class="journey-row"><strong>Pain point:</strong> gets distracted and stressed</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> timed sessions and breathing exercise</p>
+              </li>
+
+              <li class="sv-card journey-stage journey-stage-5">
+                <span class="journey-tape" style="background:var(--accent-2)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><path class="journey-icon" d="M20 36 C12 26 8 21 8 15 A12 12 0 0 1 32 15 C32 21 28 26 20 36Z" style="fill:var(--pop)"/><circle class="journey-icon" cx="20" cy="15" r="4" style="fill:var(--note)"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">5</span>
+                <h3>Find a spot</h3>
+                <p class="journey-page">Study Spot Finder</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/journey-5-spots.png" alt="Screenshot of the study spot filters and cards" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-5-spots-dark.png" alt="Screenshot of the study spot filters and cards in dark mode" onerror="this.remove()">
+                </div>
+                <p>Filters caf&eacute;s by Wi-Fi and sockets, opens one in Google Maps.</p>
+                <p class="journey-row"><strong>Pain point:</strong> too many caf&eacute;s to choose from</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> filters and location search</p>
+              </li>
+
+              <li class="sv-card journey-stage journey-stage-6">
+                <span class="journey-tape" style="background:var(--pop)" aria-hidden="true"></span>
+                <span class="journey-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><path class="journey-icon" d="M12 7 H28 V15 A8 8 0 0 1 12 15Z" style="fill:var(--accent)"/><path class="journey-icon" d="M12 10 H7 Q7 18 13 18 M28 10 H33 Q33 18 27 18 M20 23 V29 M13 34 H27 V30 H13Z"/></svg>
+                </span>
+                <span class="journey-num" aria-hidden="true">6</span>
+                <h3>Come back</h3>
+                <p class="journey-page">Plan Your Studies</p>
+                <div class="journey-shot">
+                  Screenshot coming soon
+                  <img class="shot-light" src="images/journey-6-progress.png" alt="Screenshot of the Study Progress tracker and achievements" onerror="this.remove()">
+                  <img class="shot-dark" src="images/journey-6-progress-dark.png" alt="Screenshot of the Study Progress tracker and achievements in dark mode" onerror="this.remove()">
+                </div>
+                <p>Sees his progress and achievements on his next visit.</p>
+                <p class="journey-row"><strong>Pain point:</strong> loses motivation</p>
+                <p class="journey-row"><strong>StudyVerse helps:</strong> badges and saved tasks</p>
+              </li>
+              </ol>
             </div>
           </section>
 
@@ -385,19 +1193,54 @@
             <hr class="my-4">
 
             <!-- PERSON 3: replace each box with an <img class="img-fluid" src="..." alt="Wireframe of the ... page"> -->
-            <div class="row g-4">
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Home wireframe</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Plan Your Studies wireframe</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Focus &amp; Recharge wireframe</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Study Spot Finder wireframe</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
+             <p class="mb-0">Dark bars are headings, thin lines are text, boxes with a cross are images, filled shapes are main buttons and the small circle is Bruno, the study buddy.</p>
+
+            <h3 class="wf-title">Home</h3>
+            <div class="wf-pair">
+              <figure class="wf-fig wf-desktop">
+                <div class="wf-dev" role="img" aria-label="Desktop wireframe. Home: navigation bar, introduction with buttons and an illustration, an about band, four feature cards, four reasons to use StudyVerse, the registration form and the footer."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-pill"></span><span class="wf-ic"></span></span><span class="wf-row"><span style="flex:7"><span class="wf-hd" style="width:30%"></span><span class="wf-hd" style="width:85%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span></span><span style="flex:5"><span class="wf-img" style="height:60px"></span></span></span><span class="wf-band"><span class="wf-hd" style="width:45%"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span><span class="wf-ln"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span><span class="wf-ln"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span><span class="wf-ln"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></span><span class="wf-band"><span class="wf-hd" style="width:30%"></span><span class="wf-row"><span style="flex:1"><span class="wf-ln"></span><span class="wf-ln"></span></span><span style="flex:1"><span class="wf-ln"></span><span class="wf-ln"></span></span><span style="flex:1"><span class="wf-ln"></span><span class="wf-ln"></span></span><span style="flex:1"><span class="wf-ln"></span><span class="wf-ln"></span></span></span></span><span class="wf-row"><span style="flex:5"><span class="wf-hd" style="width:50%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span style="flex:7"><span class="wf-card"><span class="wf-lb">Registration form</span><span class="wf-row"><span style="flex:1"><span class="wf-in"></span><span class="wf-in"></span></span><span style="flex:1"><span class="wf-in"></span><span class="wf-in"></span></span></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Desktop</figcaption>
+              </figure>
+              <figure class="wf-fig wf-phone">
+                <div class="wf-dev" role="img" aria-label="Phone wireframe: the same sections stacked in one column."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-ic"></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-hd" style="width:80%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span><span class="wf-img" style="height:55px"></span><span class="wf-band"><span class="wf-hd" style="width:45%"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Feature card</span><span class="wf-ln"></span></span><span class="wf-band"><span class="wf-hd" style="width:30%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-hd" style="width:35%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-card"><span class="wf-lb">Registration form</span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="wf-title">Plan Your Studies</h3>
+            <div class="wf-pair">
+              <figure class="wf-fig wf-desktop">
+                <div class="wf-dev" role="img" aria-label="Desktop wireframe. Plan Your Studies: navigation bar, introduction with an illustration, the study progress card, the planner form and task list beside the daily goals and deadline reminder, achievement badges, Bruno and the footer."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-pill"></span><span class="wf-ic"></span></span><span class="wf-row"><span style="flex:7"><span class="wf-hd" style="width:30%"></span><span class="wf-hd" style="width:85%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span></span><span style="flex:5"><span class="wf-img" style="height:60px"></span></span></span><span class="wf-hd" style="width:35%"></span><span class="wf-card"><span class="wf-lb">Study progress</span><span class="wf-row"><span style="flex:1"><span class="wf-hd" style="width:50%"></span></span><span style="flex:1"><span class="wf-hd" style="width:50%"></span></span><span style="flex:1"><span class="wf-hd" style="width:50%"></span></span><span style="flex:1"><span class="wf-hd" style="width:50%"></span></span></span><span class="wf-in"></span></span><span class="wf-row"><span style="flex:7"><span class="wf-hd" style="width:50%"></span><span class="wf-card"><span class="wf-lb">Planner form</span><span class="wf-in"></span><span class="wf-row"><span style="flex:1"><span class="wf-in"></span></span><span style="flex:1"><span class="wf-in"></span></span></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span><span class="wf-card"><span class="wf-lb">Task list</span><span class="wf-ln"></span><span class="wf-ln"></span></span></span><span style="flex:5"><span class="wf-card"><span class="wf-lb">Daily goals</span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Deadline reminder</span><span class="wf-in"></span><span class="wf-ln"></span></span></span></span><span class="wf-hd" style="width:30%"></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span></span><span class="wf-row"><span class="wf-bruno"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Desktop</figcaption>
+              </figure>
+              <figure class="wf-fig wf-phone">
+                <div class="wf-dev" role="img" aria-label="Phone wireframe: the same sections stacked in one column."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-ic"></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-hd" style="width:80%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span><span class="wf-img" style="height:55px"></span><span class="wf-hd" style="width:35%"></span><span class="wf-card"><span class="wf-lb">Study progress</span><span class="wf-row"><span style="flex:1"><span class="wf-hd" style="width:60%"></span></span><span style="flex:1"><span class="wf-hd" style="width:60%"></span></span></span><span class="wf-row"><span style="flex:1"><span class="wf-hd" style="width:60%"></span></span><span style="flex:1"><span class="wf-hd" style="width:60%"></span></span></span><span class="wf-in"></span></span><span class="wf-card"><span class="wf-lb">Planner form</span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span><span class="wf-card"><span class="wf-lb">Task list</span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Daily goals</span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Deadline reminder</span><span class="wf-in"></span><span class="wf-ln"></span></span><span class="wf-hd" style="width:30%"></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Badge</span><span class="wf-img" style="height:16px"></span></span></span></span><span class="wf-row"><span class="wf-bruno"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="wf-title">Focus &amp; Recharge</h3>
+            <div class="wf-pair">
+              <figure class="wf-fig wf-desktop">
+                <div class="wf-dev" role="img" aria-label="Desktop wireframe. Focus and Recharge: navigation bar, introduction with an illustration, three statistic cards, the focus timer beside study tasks and sticky notes, Bruno's study coach beside Stress SOS, Bruno and the footer."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-pill"></span><span class="wf-ic"></span></span><span class="wf-row"><span style="flex:7"><span class="wf-hd" style="width:30%"></span><span class="wf-hd" style="width:85%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span></span><span style="flex:5"><span class="wf-img" style="height:60px"></span></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Focus time</span><span class="wf-hd" style="width:40%"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Sessions</span><span class="wf-hd" style="width:40%"></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Tasks done</span><span class="wf-hd" style="width:40%"></span></span></span></span><span class="wf-row"><span style="flex:7"><span class="wf-card"><span class="wf-lb">Focus timer</span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-row"><span style="flex:1"><span class="wf-in"></span></span><span style="flex:1"><span class="wf-in"></span></span></span><span class="wf-img" style="height:60px"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span></span><span style="flex:5"><span class="wf-card"><span class="wf-lb">My study tasks</span><span class="wf-in"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Sticky notes</span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span></span></span><span class="wf-row"><span style="flex:7"><span class="wf-card"><span class="wf-lb">Bruno's coach</span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span></span><span style="flex:5"><span class="wf-card"><span class="wf-lb">Stress SOS</span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span></span></span><span class="wf-row"><span class="wf-bruno"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Desktop</figcaption>
+              </figure>
+              <figure class="wf-fig wf-phone">
+                <div class="wf-dev" role="img" aria-label="Phone wireframe: the same sections stacked in one column."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-ic"></span></span><span class="wf-hd" style="width:40%"></span><span class="wf-hd" style="width:80%"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span></span><span class="wf-img" style="height:55px"></span><span class="wf-hd" style="width:40%"></span><span class="wf-card"><span class="wf-lb">Focus time</span></span><span class="wf-card"><span class="wf-lb">Sessions</span></span><span class="wf-card"><span class="wf-lb">Tasks done</span></span><span class="wf-card"><span class="wf-lb">Focus timer</span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-img" style="height:50px"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span><span class="wf-card"><span class="wf-lb">My study tasks</span><span class="wf-in"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span class="wf-card"><span class="wf-lb">Sticky notes</span><span class="wf-in"></span><span class="wf-in"></span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span><span class="wf-card"><span class="wf-lb">Bruno's coach</span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span><span class="wf-card"><span class="wf-lb">Stress SOS</span><span class="wf-btns"><span class="wf-bt wf-fill"></span></span></span><span class="wf-row"><span class="wf-bruno"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="wf-title">Study Spot Finder</h3>
+            <div class="wf-pair">
+              <figure class="wf-fig wf-desktop">
+                <div class="wf-dev" role="img" aria-label="Desktop wireframe. Study Spot Finder: navigation bar, page title with the three atmosphere mode buttons, the filter bar with location search, a grid of study spot cards, the Show more button and the footer."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-pill"></span><span class="wf-ic"></span></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns wf-center"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-card wf-tc"><span class="wf-lb">Filters + location search</span><span class="wf-btns wf-center"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span><span class="wf-hd" style="width:45%"></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span></span><span class="wf-row"><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span><span style="flex:1"><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:30px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span></span></span><span class="wf-btns wf-center"><span class="wf-bt wf-fill wf-wide"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Desktop</figcaption>
+              </figure>
+              <figure class="wf-fig wf-phone">
+                <div class="wf-dev" role="img" aria-label="Phone wireframe: the same sections stacked in one column."><span class="wf-nav"><span class="wf-logo"></span><span class="wf-ic"></span></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns wf-center"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-card wf-tc"><span class="wf-lb">Filters + location search</span><span class="wf-btns wf-center"><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span><span class="wf-bt"></span></span></span><span class="wf-hd" style="width:45%"></span><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:40px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span><span class="wf-card"><span class="wf-lb">Spot card</span><span class="wf-img" style="height:40px"></span><span class="wf-hd" style="width:60%"></span><span class="wf-btns"><span class="wf-bt"></span><span class="wf-bt"></span></span><span class="wf-btns"><span class="wf-bt"></span></span></span><span class="wf-btns wf-center"><span class="wf-bt wf-fill wf-wide"></span></span><span class="wf-ft"><span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span><span class="wf-ln"></span></span></span></div>
+                <figcaption>Phone</figcaption>
+              </figure>
             </div>
           </section>
 
@@ -408,19 +1251,58 @@
             <hr class="my-4">
 
             <!-- PERSON 3: replace each box with an <img class="img-fluid" src="..." alt="Mockup of the ... page"> -->
-            <div class="row g-4">
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Home mockup</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Plan Your Studies mockup</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Focus &amp; Recharge mockup</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
-              <div class="col-md-6">
-                <div class="overview-placeholder"><p class="fs-5">Study Spot Finder mockup</p><p class="small">Coming soon from Person 3.</p></div>
-              </div>
+            <p class="mb-0">These are the real pages, shown live and shrunk down. Scroll inside a screen to see the whole page, or open it in a new tab.</p>
+
+            <h3 class="mock-title">Home</h3>
+            <div class="mock-pair">
+              <figure class="mock-fig mock-laptop">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="home.html" data-width="1280" title="Home page on a laptop" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="mock-base"></div>
+                <figcaption>Laptop <a href="home.html" target="_blank" rel="noopener">Open page</a></figcaption>
+              </figure>
+              <figure class="mock-fig mock-phone">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="home.html" data-width="390" title="Home page on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="mock-title">Plan Your Studies</h3>
+            <div class="mock-pair">
+              <figure class="mock-fig mock-laptop">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic1.html" data-width="1280" title="Plan Your Studies page on a laptop" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="mock-base"></div>
+                <figcaption>Laptop <a href="subtopic1.html" target="_blank" rel="noopener">Open page</a></figcaption>
+              </figure>
+              <figure class="mock-fig mock-phone">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic1.html" data-width="390" title="Plan Your Studies page on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="mock-title">Focus &amp; Recharge</h3>
+            <div class="mock-pair">
+              <figure class="mock-fig mock-laptop">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic2.html" data-width="1280" title="Focus and Recharge page on a laptop" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="mock-base"></div>
+                <figcaption>Laptop <a href="subtopic2.html" target="_blank" rel="noopener">Open page</a></figcaption>
+              </figure>
+              <figure class="mock-fig mock-phone">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic2.html" data-width="390" title="Focus and Recharge page on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+                <figcaption>Phone</figcaption>
+              </figure>
+            </div>
+
+            <h3 class="mock-title">Study Spot Finder</h3>
+            <div class="mock-pair">
+              <figure class="mock-fig mock-laptop">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic3.html" data-width="1280" title="Study Spot Finder page on a laptop" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="mock-base"></div>
+                <figcaption>Laptop <a href="subtopic3.html" target="_blank" rel="noopener">Open page</a></figcaption>
+              </figure>
+              <figure class="mock-fig mock-phone">
+                <div class="mock-body"><div class="mock-screen"><iframe data-src="subtopic3.html" data-width="390" title="Study Spot Finder page on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+                <figcaption>Phone</figcaption>
+              </figure>
             </div>
           </section>
 
@@ -686,5 +1568,90 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/auth.js"></script>
+  <script>
+    /* User journey map: draws the dashed trail through the 6 stage icons */
+    (function () {
+      const board = document.getElementById("journeyBoard");
+      const trail = document.getElementById("journeyTrail");
+      if (!board || !trail) return;
+
+      const desktop = window.matchMedia("(min-width: 992px)");
+
+      function drawTrail() {
+        // only on desktop, and only while section 4 is visible
+        if (!desktop.matches || board.offsetParent === null) {
+          trail.innerHTML = "";
+          return;
+        }
+
+        const box = board.getBoundingClientRect();
+        const p = Array.from(board.querySelectorAll(".journey-badge")).map(function (badge) {
+          const r = badge.getBoundingClientRect();
+          return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+        });
+
+        // the turn runs in the empty lane to the right of stages 3 and 4
+        const cards = board.querySelectorAll(".journey-stage");
+        const bend = Math.max(cards[2].getBoundingClientRect().right, cards[3].getBoundingClientRect().right) - box.left + 18;
+        const end = p[5][0] - 55;                      // where the arrow ends
+
+        const path = "M" + (p[0][0] - 70) + " " + p[0][1] +
+                     " L" + p[2][0] + " " + p[2][1] +
+                     " L" + (bend - 20) + " " + p[2][1] +
+                     " Q" + bend + " " + p[2][1] + " " + bend + " " + (p[2][1] + 20) +
+                     " L" + bend + " " + (p[3][1] - 20) +
+                     " Q" + bend + " " + p[3][1] + " " + (bend - 20) + " " + p[3][1] +
+                     " L" + p[3][0] + " " + p[3][1] +
+                     " L" + end + " " + p[5][1];
+
+        trail.innerHTML =
+          '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>' +
+          '<path d="M' + end + " " + p[5][1] + " l12 -9 M" + end + " " + p[5][1] + ' l12 9" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>';
+      }
+
+      window.addEventListener("resize", drawTrail);
+      window.addEventListener("load", drawTrail);
+      document.getElementById("tab-s4").addEventListener("shown.bs.tab", drawTrail);
+      drawTrail();
+    })();
+  </script>
+   <script>
+    /* Mockups: load the real pages into the device frames and shrink them to fit */
+    (function () {
+      const frames = document.querySelectorAll(".mock-screen iframe");
+      if (!frames.length) return;
+
+      function fit(frame) {
+        const screen = frame.parentElement;
+        const width = Number(frame.dataset.width);
+        const scale = screen.clientWidth / width;
+        if (!scale) return; // section not visible yet
+        frame.style.width = width + "px";
+        frame.style.height = (screen.clientHeight / scale) + "px";
+        frame.style.transform = "scale(" + scale + ")";
+      }
+
+      function loadAll() {
+        frames.forEach(function (frame) {
+          if (!frame.src) frame.src = frame.dataset.src; // only load once section 6 is opened
+          fit(frame);
+        });
+      }
+
+      // load when the Mockups tab is opened, and re-fit when the window changes size
+      document.getElementById("tab-s6").addEventListener("shown.bs.tab", loadAll);
+      window.addEventListener("resize", function () { frames.forEach(fit); });
+      if (document.getElementById("s6").offsetParent !== null) loadAll();
+
+      // the pages read the theme when they load, so reload them when the moon button is pressed
+      new MutationObserver(function () {
+        setTimeout(function () {
+          frames.forEach(function (frame) {
+            if (frame.src) frame.src = frame.dataset.src;
+          });
+        }, 50);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+    })();
+  </script>
 </body>
 </html>

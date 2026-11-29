@@ -482,7 +482,8 @@ const activeFilters = {
   budget: "all",
   noise: "all",
   wifi: "all",
-  sockets: "all"
+  sockets: "all",
+  Offers:"all"
 };
 
 const filterNames = {
@@ -490,7 +491,8 @@ const filterNames = {
   budget: "Budget",
   noise: "Noise",
   wifi: "Wi-Fi",
-  sockets: "Power sockets"
+  sockets: "Power sockets",
+  Offers: "Offers"
 };
 
 function updateFilterButtons() {
@@ -525,6 +527,7 @@ function applyFilters() {
       if (activeFilters.noise !== "all" && spot.noise !== activeFilters.noise) return false;
       if (activeFilters.wifi === "yes" && spot.wifi !== true) return false;
       if (activeFilters.sockets === "yes" && spot.sockets !== true) return false;
+      if (activeFilters.Offers ==="all" && spot.mode !== activeFilters.Offers) return false;
       return true;
     });
   }
