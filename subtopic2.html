@@ -637,9 +637,9 @@
     </button>
   </div>
 
-
-  <!-- SHARED FOOTER - OWNER: AMEENA -->
-  <footer class="site-footer">
+ <!-- ===== FOOTER - SHARED. Copy EXACTLY into your page. Owner: AMEENA =====
+       Credits: add the source of every image/media you use on YOUR page to the list below. -->
+<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -662,34 +662,14 @@
             <li><a href="reflection-ai-report.html">Reflection &amp; AI Report</a></li>
             <li><a href="overview.html">Overview</a></li>
           </ul>
-
-        </div>
-
-        <div class="col-md-3">
-
-          <h2>Credits</h2>
-
-          <ul>
-            <li>
-              Built with
-              <a href="https://getbootstrap.com"
-                 target="_blank"
-                 rel="noopener">
-                Bootstrap 5
-              </a>
-            </li>
-
-            <li>
-              Fonts:
-              <a href="https://fonts.google.com"
-                 target="_blank"
-                 rel="noopener">
-                Google Fonts
-              </a>
-            </li>
-            <li>Illustrations: ChatGPT</li>
-            <li>Bruno study buddy: Claude</li>
-            <li>Research assistance: Perplexity AI</li>
+        </nav>
+        <!-- CONTACT DETAILS - same on all 7 pages. AMEENA: replace the example details with the team's real ones. -->
+        <div>
+          <h2 class="footer-title">Contact us</h2>
+          <ul class="footer-contact-list">
+            <li><span>Email</span><a href="mailto:studyverse.team@gmail.com">studyverse.team@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+97300000000">+973 33322245</a></li>
+            <li><span>Location</span>Bahrain Polytechnic, Isa Town, Kingdom of Bahrain</li>
           </ul>
         </div>
       </div>
@@ -700,104 +680,40 @@
           <li>Built with <a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5</a></li>
           <li>Fonts: <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></li>
           <!-- ALL: add image credits here, e.g. <li>Photo: Name / Unsplash</li> -->
+          <li>Hero illustration: Claude</li>
+          <li>Bruno illustration: Claude</li>
+          <li>Research assistance: Perplexity AI</li>
         </ul>
       </div>
     </div>
   </footer>
 
-
-  <!-- SHARED LOGIN MODAL - OWNER: AMEENA -->
-  <div class="modal fade"
-       id="loginModal"
-       tabindex="-1"
-       aria-labelledby="loginTitle"
-       aria-hidden="true">
-
+  <!-- ===== LOGIN WINDOW + WELCOME NOTE - SHARED. Copy EXACTLY into your page. Logic: js/auth.js. Owner: AMEENA ===== -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-
       <div class="modal-content">
-
         <div class="modal-header">
-
-          <h2 class="modal-title"
-              id="loginTitle">
-            Log in
-          </h2>
-
-          <button type="button"
-                  class="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close">
-          </button>
-
+          <h2 class="modal-title" id="loginTitle">Log in</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-
-        <form id="login-form"
-              class="reg-form"
-              novalidate>
-
+        <form id="login-form" class="reg-form" novalidate>
           <div class="modal-body">
-
-            <label for="loginName"
-                   class="form-label">
-              Username
-            </label>
-
-            <input type="text"
-                   class="form-control"
-                   id="loginName"
-                   autocomplete="username"
-                   aria-describedby="loginError">
-
-            <div class="text-danger"
-                 id="loginError"
-                 role="alert">
-            </div>
-
-            <p class="small mt-3 mb-0">
-              New here?
-              <a href="home.html#registration"
-                 data-bs-dismiss="modal">
-                Register first
-              </a>.
-              This is a front-end demo:
-              no password, and nothing is sent anywhere.
-            </p>
-
+            <label for="loginName" class="form-label">Username</label>
+            <input type="text" class="form-control" id="loginName" autocomplete="username" aria-describedby="loginError">
+            <div class="text-danger" id="loginError" role="alert"></div>
+            <p class="small mt-3 mb-0">New here? <a href="home.html#registration" data-bs-dismiss="modal">Register first</a>. This is a front-end demo: no password, and nothing is sent anywhere.</p>
           </div>
-
-          <div class="modal-footer">
-
-            <button type="submit"
-                    class="btn btn-brand">
-              Log in
-            </button>
-
-          </div>
-
+          <div class="modal-footer"><button type="submit" class="btn btn-brand">Log in</button></div>
         </form>
-
       </div>
     </div>
   </div>
+  <div class="welcome-toast" id="welcomeToast" role="status" aria-live="polite" hidden></div>
 
 
-  <!-- SHARED WELCOME MESSAGE -->
-  <div class="welcome-toast"
-       id="welcomeToast"
-       role="status"
-       aria-live="polite"
-       hidden>
-  </div>
-
-  <!-- Timer notification sound -->
-   <audio id="notificationSound" src="audio/chime.mp3" preload="auto"></audio>
-
-  <!-- JavaScript files -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/focus.js"></script>
-
+  <script src="js/home.js"></script>
 </body>
 </html>
