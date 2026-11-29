@@ -63,10 +63,63 @@
        4. Study environment quiz that recommends a place.
        5. Atmosphere modes: Library, Cafe, Home (CSS theme change). Put page styles in css/spots.css.
        ===================================================================== -->
-  <header class="page-header">
-    <div class="container"><h1 class="text-center">Study Spot Finder</h1></div>
-     
-  </header>
+       <!-- Study Spot Finder introduction -->
+      <section class="hero pt-5 pb-0 text-start mb-0" id="introduction" aria-labelledby="introTitle">
+        <div class="container">
+          <div class="row align-items-center g-5"><div class="col-md-7">
+            <p class="eyebrow">Study Spot Finder</p>
+            <h1 id="introTitle">Find your perfect study environment.</h1>
+            <p class="lead mt-3">Discover quiet, comfortable and student-friendly places across Bahrain. Filter by location, budget, noise level, Wi-Fi and power sockets to find the spot that suits how you study.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#filterTitle" class="btn btn-brand btn-lg">Find a Spot</a>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <svg viewBox="0 0 440 285" class="img-fluid hero-art" style="max-width:460px;width:100%" role="img" aria-label="Bruno studying in a cafe with a laptop, a steaming cup of coffee, a window, a plant and a cafe sign">
+              <rect class="d-white d-line" x="26" y="14" width="100" height="104" rx="8"/>
+              <path class="d-line d-nofill" d="M76 14 V118 M26 66 H126" style="stroke-width:3"/>
+              <path class="d-line d-nofill" d="M18 124 H134" style="stroke-width:6"/>
+              <path class="d-line d-nofill" d="M384 0 V34"/>
+              <circle class="d-note d-line" cx="384" cy="66" r="33"/>
+              <path class="d-white d-line" d="M370 58 H396 V74 Q396 80 390 80 H376 Q370 80 370 74Z"/>
+              <path class="d-line d-nofill" d="M396 62 Q406 63 406 69 Q406 75 396 74"/>
+              <path class="d-nofill" d="M377 52 Q374 47 377 42 M388 52 Q385 47 388 42" style="stroke:var(--ink-line);stroke-width:2.5;stroke-linecap:round"/>
+              <path class="d-desk d-line" d="M24 223 Q220 214 416 223 L428 267 Q220 278 12 267Z"/>
+              <circle class="d-line" cx="161" cy="87" r="24" style="fill:#c68a52"/>
+              <circle cx="161" cy="87" r="11" style="fill:#e8b98a"/>
+              <circle class="d-line" cx="263" cy="87" r="24" style="fill:#c68a52"/>
+              <circle cx="263" cy="87" r="11" style="fill:#e8b98a"/>
+              <ellipse class="d-line" cx="212" cy="205" rx="66" ry="45" style="fill:#c68a52"/>
+              <ellipse cx="212" cy="211" rx="34" ry="26" style="fill:#f1d3a5"/>
+              <path class="d-line" d="M166 175 Q212 197 258 175 L264 192 Q212 213 160 192Z" style="fill:var(--accent-2)"/>
+              <circle class="d-line" cx="212" cy="133" r="64" style="fill:#c68a52"/>
+              <ellipse cx="212" cy="153" rx="29" ry="22" style="fill:#f1d3a5"/>
+              <ellipse cx="212" cy="143" rx="10" ry="7" style="fill:#3b2a24"/>
+              <path class="d-nofill" d="M212 150 V158 M201 158 Q212 169 223 158" style="stroke:#3b2a24;stroke-width:3;stroke-linecap:round"/>
+              <circle cx="186" cy="122" r="6" style="fill:#3b2a24"/>
+              <circle cx="238" cy="122" r="6" style="fill:#3b2a24"/>
+              <circle class="d-red" cx="169" cy="146" r="9" style="opacity:.65"/>
+              <circle class="d-red" cx="255" cy="146" r="9" style="opacity:.65"/>
+              <path class="d-line" d="M143 195 Q179 184 212 203 Q245 184 281 195 V245 Q245 234 212 253 Q179 234 143 245Z" style="fill:var(--accent-2)"/>
+              <path class="d-line d-nofill" d="M212 203 V253" style="stroke-width:2.5"/>
+              <rect class="d-white d-line" x="30" y="150" width="98" height="66" rx="7"/>
+              <path class="d-line d-nofill" d="M46 172 H100 M46 188 H84 M46 204 H108" style="stroke-width:3"/>
+              <circle class="d-red" cx="112" cy="168" r="6"/>
+              <path class="d-mug d-line" d="M20 218 H140 L132 230 H28Z"/>
+              <ellipse class="d-line" cx="143" cy="219" rx="12" ry="17" style="fill:#c68a52"/>
+              <ellipse class="d-white d-line" cx="319" cy="236" rx="40" ry="8"/>
+              <path class="d-mug d-line" d="M294 178 H344 V218 Q344 228 334 228 H304 Q294 228 294 218Z"/>
+              <path class="d-line d-nofill" d="M344 188 Q364 190 364 204 Q364 218 344 216"/>
+              <path class="d-nofill" d="M308 168 Q301 158 308 148 M326 168 Q319 158 326 148" style="stroke:var(--ink-line);stroke-width:3;stroke-linecap:round"/>
+              <ellipse class="d-line" cx="281" cy="219" rx="12" ry="17" style="fill:#c68a52"/>
+              <path class="d-mug d-line" d="M378 232 H412 V248 Q412 256 404 256 H386 Q378 256 378 248Z"/>
+              <path class="d-leaf d-line" d="M395 232 Q372 208 384 180 Q414 206 395 232Z"/>
+              <path class="d-leaf d-line" d="M395 232 Q424 214 418 190 Q392 206 395 232Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
   
     <main id="main" class="section spots-page">
     <div class="container text-center">
