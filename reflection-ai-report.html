@@ -66,172 +66,505 @@
 <header class="page-header">
     <div class="container"><h1>Reflection & AI Report</h1></div>
   </header>
-  <main id="main" class="section reflection-page">
-    <style>
+  
+<main id="main" class="section reflection-page">
+
+  <style>
+    .ref-menu {
+      --bs-nav-pills-link-active-bg: var(--accent);
+      --bs-nav-pills-link-active-color: var(--on-accent);
+      --bs-nav-link-color: var(--text);
+      --bs-nav-link-hover-color: var(--text);
+      gap: .35rem;
+    }
+
+    .ref-menu .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-align: left;
+      font-family: "Gaegu", cursive;
+      font-size: 1.2rem;
+      border-radius: 12px;
+    }
+
+    .ref-num {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--note);
+      border: 2px solid var(--edge);
+      border-radius: 50%;
+    }
+
+    .ref-content p {
+      max-width: none;
+    }
+
+    .ref-content .sv-card {
+      height: 100%;
+    }
+
+    .ref-content .sv-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-quote {
+      border-left: 6px solid var(--accent-2);
+      padding: .4rem 0 .4rem 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .ref-table {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--text);
+      --bs-table-border-color: var(--edge);
+    }
+
+    .ref-table th {
+      background: var(--note);
+      color: var(--text);
+      font-weight: normal;
+    }
+
+    @media (min-width: 768px) {
+      .ref-content {
+        padding-left: 2rem;
+        border-left: 2px dashed var(--edge);
+      }
+    }
+
+    @media (max-width: 767px) {
       .ref-menu {
-        --bs-nav-pills-link-active-bg: var(--accent);
-        --bs-nav-pills-link-active-color: var(--on-accent);
-        --bs-nav-link-color: var(--text);
-        --bs-nav-link-hover-color: var(--text);
-        gap: .35rem;
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: .5rem;
       }
-      .ref-menu .nav-link { display: flex; align-items: center; gap: .6rem; text-align: left; font-family: "Gaegu", cursive; font-size: 1.2rem; border-radius: 12px; }
-      .ref-num { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; font-weight: 700;
-        color: var(--text); background: var(--note); border: 2px solid var(--edge); border-radius: 50%; }
-      /* a notebook-margin line between menu and content */
-      @media (min-width: 768px) { .ref-content { padding-left: 2rem; border-left: 2px dashed var(--edge); } }
-      /* on phones, the menu becomes one scrollable row */
-      @media (max-width: 767px) {
-        .ref-menu { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; }
-        .ref-menu .nav-link { white-space: nowrap; }
-      }
-      .ref-content p { max-width: none; }
-      .ref-quote { border-left: 6px solid var(--accent-2); padding: .4rem 0 .4rem 1.1rem; margin-top: 1.4rem; }
-      .ref-content .sv-card p:last-child { margin-bottom: 0; }
-    </style>
-    <div class="container">
-      <div class="row g-4">
 
-        <!-- LEFT: the menu -->
-        <div class="col-md-4 col-lg-3">
-          <div class="nav flex-column nav-pills ref-menu" role="tablist" aria-orientation="vertical">
-            <button class="nav-link active" id="tab-r1" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#r1" aria-controls="r1" aria-selected="true">
-              <span class="ref-num" aria-hidden="true">1</span> Reflection
-            </button>
-            <button class="nav-link" id="tab-r2" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#r2" aria-controls="r2" aria-selected="false">
-              <span class="ref-num" aria-hidden="true">2</span> AI Report
-            </button>
-            <button class="nav-link" id="tab-r3" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#r3" aria-controls="r3" aria-selected="false">
-              <span class="ref-num" aria-hidden="true">3</span> Lessons
-            </button>
-            <button class="nav-link" id="tab-r4" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#r4" aria-controls="r4" aria-selected="false">
-              <span class="ref-num" aria-hidden="true">4</span> Team
-            </button>
+      .ref-menu .nav-link {
+        white-space: nowrap;
+      }
+    }
+  </style>
+
+  <div class="container">
+
+    <p class="lead mb-4">
+      Our journey from an initial idea to StudyVerse, reflecting
+      on our development process, AI usage, technical learning
+      and teamwork.
+    </p>
+
+    <div class="row g-4">
+
+      <!-- LEFT: Section navigation -->
+      <div class="col-md-3">
+
+        <div class="nav nav-pills flex-column ref-menu"
+             role="tablist" aria-label="Reflection sections">
+
+          <button class="nav-link active" id="tab-r1"
+                  data-bs-toggle="pill" data-bs-target="#r1"
+                  type="button" role="tab"
+                  aria-controls="r1" aria-selected="true">
+            <span class="ref-num">1</span>
+            Project Reflection
+          </button>
+
+          <button class="nav-link" id="tab-r2"
+                  data-bs-toggle="pill" data-bs-target="#r2"
+                  type="button" role="tab"
+                  aria-controls="r2" aria-selected="false">
+            <span class="ref-num">2</span>
+            AI Utilization Report
+          </button>
+
+          <button class="nav-link" id="tab-r3"
+                  data-bs-toggle="pill" data-bs-target="#r3"
+                  type="button" role="tab"
+                  aria-controls="r3" aria-selected="false">
+            <span class="ref-num">3</span>
+            Lessons Learned
+          </button>
+
+          <button class="nav-link" id="tab-r4"
+                  data-bs-toggle="pill" data-bs-target="#r4"
+                  type="button" role="tab"
+                  aria-controls="r4" aria-selected="false">
+            <span class="ref-num">4</span>
+            Team Collaboration
+          </button>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Section content -->
+      <div class="col-md-9 ref-content">
+        <div class="tab-content">
+
+          <!-- ===== 1. PROJECT REFLECTION ===== -->
+          <section class="tab-pane fade show active" id="r1"
+                   role="tabpanel" aria-labelledby="tab-r1"
+                   tabindex="0">
+
+            <h2>Project <span class="circled">Reflection</span></h2>
+
+            <hr class="my-4">
+
+            <p>
+              StudyVerse was developed to help students organise
+              academic responsibilities, maintain concentration and
+              discover suitable study environments. We combined
+              productivity and wellbeing features within a welcoming,
+              student-friendly website.
+            </p>
+
+            <div class="row g-4">
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>What went well</h3>
+                  <p>
+                    The planner, focus timer and study spot finder
+                    addressed our main objectives. Shared styling
+                    and Bruno's illustrations created a consistent
+                    visual identity across the website.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>Challenges</h3>
+                  <p>
+                    Maintaining consistent layouts, synchronising
+                    stored data, correcting JavaScript errors and
+                    resolving GitHub merge conflicts required
+                    repeated testing and adjustments.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Development journey -->
+            <h3 class="mt-5 mb-3">Our Development Journey</h3>
+
+            <div class="row g-3">
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">1</span>
+                  <h4>Plan</h4>
+                  <p>Defined objectives, requirements and responsibilities.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">2</span>
+                  <h4>Design</h4>
+                  <p>Prepared wireframes, mockups and visual guidelines.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">3</span>
+                  <h4>Develop</h4>
+                  <p>Built pages using HTML, CSS and Bootstrap.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">4</span>
+                  <h4>Interact</h4>
+                  <p>Implemented interactive features using JavaScript.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">5</span>
+                  <h4>Integrate</h4>
+                  <p>Combined individual contributions through GitHub.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sv-card no-pin">
+                  <span class="ref-num mb-2">6</span>
+                  <h4>Test</h4>
+                  <p>Reviewed functionality, responsiveness and theme consistency.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="ref-quote">
+              View our <a href="planning-design.html">Planning &amp;
+              Design page</a> for further evidence of our design process.
+            </p>
+
+          </section>
+
+          <!-- ===== 2. AI UTILIZATION REPORT ===== -->
+          <section class="tab-pane fade" id="r2"
+                   role="tabpanel" aria-labelledby="tab-r2"
+                   tabindex="0">
+
+            <h2>AI <span class="circled">Utilization</span> Report</h2>
+
+            <hr class="my-4">
+
+            <p>
+              Four AI tools supported our development, design and
+              research. Their contributions were reviewed and adapted
+              to suit StudyVerse.
+            </p>
+
+            <div class="row g-4">
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>ChatGPT</h3>
+                  <p>
+                    Assisted with page structures, styling,
+                    planner functionality, illustrations,
+                    debugging and simplifying JavaScript.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>Claude</h3>
+                  <p>
+                    Supported interactive features, Bruno illustrations,
+                    achievement badges, study spot filters and
+                    GitHub troubleshooting.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>Perplexity AI</h3>
+                  <p>
+                    Helped identify academic research supporting
+                    study techniques, productivity strategies
+                    and relaxation activities.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>GitHub Copilot</h3>
+                  <p>
+                    Assisted with initial HTML and CSS structures,
+                    light and dark mode styling, and JavaScript
+                    development and troubleshooting.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <h3 class="mt-5 mb-3">AI and Human Contributions</h3>
+
+            <div class="row g-4">
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>What AI did</h3>
+                  <ul class="mb-0">
+                    <li>Suggested layouts and visual improvements.</li>
+                    <li>Generated illustrations and code examples.</li>
+                    <li>Explained errors and possible solutions.</li>
+                    <li>Identified relevant academic research.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>What we did</h3>
+                  <ul class="mb-0">
+                    <li>Defined requirements and planned features.</li>
+                    <li>Reviewed, modified and integrated code.</li>
+                    <li>Tested functionality and corrected errors.</li>
+                    <li>Selected and documented appropriate outputs.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="ref-quote">
+              AI supported our decisions without replacing our
+              responsibility for the final website. Further details
+              are available on the
+              <a href="overview.html">Overview page</a>.
+            </p>
+
+          </section>
+
+          <!-- ===== 3. LESSONS LEARNED ===== -->
+          <section class="tab-pane fade" id="r3"
+                   role="tabpanel" aria-labelledby="tab-r3"
+                   tabindex="0">
+
+            <h2>Lessons <span class="circled">Learned</span></h2>
+
+            <hr class="my-4">
+
+            <div class="row g-4">
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>HTML</h3>
+                  <p>
+                    We learned that semantic elements, labelled
+                    inputs and correctly nested tags are essential.
+                    Missing closing tags caused unexpected layout
+                    problems during development.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>CSS and Responsive Design</h3>
+                  <p>
+                    Shared CSS variables and Bootstrap grids helped
+                    maintain consistent layouts across screen sizes
+                    and both colour themes.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>JavaScript</h3>
+                  <p>
+                    Working with events, DOM manipulation, timers,
+                    validation and localStorage strengthened our
+                    understanding of interactive web development
+                    and persistent browser data.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>Future Improvements</h3>
+                  <p>
+                    We would test earlier, improve code documentation,
+                    expand verified study locations and implement
+                    secure authentication in a future version.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </section>
+          
+          <!-- ===== 4. TEAM COLLABORATION ===== -->
+          <section class="tab-pane fade" id="r4" role="tabpanel" aria-labelledby="tab-r4" tabindex="0">
+            
+            <h2>Team <span class="circled">Collaboration</span></h2>
+            
+            <hr class="my-4">
+            <p>Responsibilities were divided by page while team
+              members supported one another throughout development.
+            </p>
+            
+            <div class="row g-4">
+
+              <!-- Ameena -->
+               <div class="col-md-6">
+                <div class="sv-card no-pin">
+                  <h3>Ameena</h3>
+                  <p>Ameena developed the Home page and managed the 
+                  shared styling, navigation, registration, login and
+                  footer. She collaborated with Maryam on the Planning &amp;
+                  Design page, refined the planner's design and managed
+                  the final integration of the website.
+                </p>
+              </div>
+            </div>
+            
+            <!-- Zahra -->
+             <div class="col-md-6">
+              <div class="sv-card no-pin">
+                <h3>Zahra</h3>
+                <p>Zahra developed the Plan Your Studies page,
+                implementing the study planner, progress tracking,
+                daily goals, deadline reminders and achievements. She
+                collaborated with Maryam on the Focus &amp; Recharge page
+                and prepared the Reflection &amp; AI Report page.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Maryam -->
+           <div class="col-md-6">
+            <div class="sv-card no-pin">
+              <h3>Maryam</h3>
+              <p>Maryam developed the Focus &amp; Recharge page in
+              collaboration with Zahra, implementing its interactive
+              study and wellbeing features. She also developed the
+              Planning &amp; Design page with Ameena's support. She
+              used GitHub Copilot to assist with HTML, CSS and
+              JavaScript development, reviewing and adapting its
+              outputs to meet the project's requirements.
+            </p>
           </div>
         </div>
-
-        <!-- RIGHT: the content -->
-        <div class="col-md-8 col-lg-9 ref-content">
-          <div class="tab-content">
-
-            <!-- 1. Project Reflection -->
-            <section class="tab-pane fade show active" id="r1" role="tabpanel" aria-labelledby="tab-r1" tabindex="0">
-              <h2>Project <span class="circled">Reflection</span></h2>
-              <p class="lead">StudyVerse is a website for students in Bahrain who struggle to organise their time, stay focused and find a good place to study.</p>
-              <hr class="my-4">
-              <p>Our aim was to bring these tools together in one friendly place instead of spreading them across several apps.</p>
-              <p>The site has a home page with registration, a study planner, a focus page with a timer and sticky notes, and a study spot finder, plus our planning, reflection and overview pages. We believe it meets our aim, because a student can plan tasks, complete a focus session and choose a study spot without leaving the website.</p>
-              <p>Our main challenges were learning Git and GitHub for the first time, joining several people's code into one consistent site, and checking study spot details. We only show Wi-Fi and power-socket information that we could verify, and unconfirmed details are marked as unknown.</p>
-            </section>
-
-            <!-- 2. AI Utilization Report -->
-            <section class="tab-pane fade" id="r2" role="tabpanel" aria-labelledby="tab-r2" tabindex="0">
-              <h2>AI <span class="circled">Utilization</span> Report</h2>
-              <p class="lead">The team used three AI tools: ChatGPT, Claude and Perplexity AI. Their contributions are documented in the AI Documentation table on the Overview page.</p>
-              <hr class="my-4">
-              <div class="row g-4">
-                
-                <div class="col-md-4">
-                  
-                  <div class="sv-card no-pin h-100">
-                    <h3>ChatGPT</h3>
-                    <p>The structure of the home page, the shared colour theme, the planner's JavaScript, dark-mode colour ideas, and step-by-step help with the Focus page features.</p>
-                  </div>
-                </div>
-                
-                <div class="col-md-4">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Claude</h3>
-                    <p>The registration welcome message, light and dark mode switch, login demo, navigation highlight, Bruno the study buddy, achievement badges, hero illustrations, study spot filters and Git guidance.</p>
-                  </div>
-                </div>
-                
-                <div class="col-md-4">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Perplexity AI</h3>
-                    <p>Research on effective study techniques, productivity tools and student well-being helped us evaluate existing features and introduce research-supported study tips and relaxation activities.</p>
-                  </div>
-                </div>
-              </div>
-              <p class="ref-quote">We used AI as a tutor, not an author. We read the code, adapted or typed it ourselves, tested it in the browser and rejected designs we did not like. AI never supplied unverified study spot details as facts: those values stay empty until confirmed. AI answers can also contain mistakes, so we checked each result on the page and corrected it when it did not work.</p>
-            </section>
-            <!-- 3. Lessons Learned -->
-            <section class="tab-pane fade" id="r3" role="tabpanel" aria-labelledby="tab-r3" tabindex="0">
-              <h2>Lessons <span class="circled">Learned</span></h2>
-              <p class="lead">What we learned in HTML, CSS, JavaScript and as a team.</p>
-              <hr class="my-4">
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="sv-card no-pin">
-                    <h3>HTML</h3>
-                    <p>Semantic sections, labelled form fields and balanced div nesting matter. One missing closing tag moved a whole section into the wrong column.</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="sv-card no-pin">
-                    <h3>CSS and responsive design</h3>
-                    <p>Shared CSS variables kept every page consistent in light and dark mode, and the Bootstrap grid let layouts adapt from desktop to mobile.</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="sv-card no-pin">
-                    <h3>JavaScript</h3>
-                    <p>We used functions, events, validation, DOM updates and localStorage to save tasks, goals, notes, the theme and the login. A misplaced block inside one function taught us to test after every change.</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="sv-card no-pin">
-                    <h3>Improvements</h3>
-                    <p>Test earlier on real phones, agree layouts before building, explain our code with clearer comments, and add more verified study spots. The login is only a front-end demo.</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- 4. Team Collaboration -->
-             <section class="tab-pane fade" id="r4" role="tabpanel" aria-labelledby="tab-r4" tabindex="0">
-              <h2>Team <span class="circled">Collaboration</span></h2>
-              <p class="lead">We divided the responsibilities among team members and collaborated on shared tasks throughout the project.</p>
-              <hr class="my-4">
-              <p>We communicated through a WhatsApp group and shared our files through GitHub. Zahra and Maryam worked together on the Focus &amp; Recharge page, while Ameena integrated all the pages into the final website.</p>
-              
-              <div class="row g-4 mt-1">
-                <div class="col-md-6">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Ameena</h3>
-                    <p>Ameena developed the Home page and managed the shared styling, navigation, registration, login and footer. She collaborated with Maryam on the Planning &amp; Design page, refined the planner's design and managed the final integration of the website.</p>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Zahra</h3>
-                    <p>Zahra developed the Plan Your Studies page, implementing the study planner, progress tracking, daily goals, deadline reminders and achievements. She collaborated with Maryam on the Focus &amp; Recharge page and prepared the Reflection &amp; AI Report page.</p>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Maryam</h3>
-                    <p>Maryam developed the Focus &amp; Recharge page in collaboration with Zahra, implementing its interactive study and wellbeing features. She also developed the Planning &amp; Design page with Ameena's support. She used GitHub Copilot to assist with HTML, CSS and JavaScript development, reviewing and adapting its outputs to meet the project's requirements.</p>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="sv-card no-pin h-100">
-                    <h3>Ghufran</h3>
-                    <p>Ghufran developed the Study Spot Finder page, implementing location searches, filters, atmosphere modes and study spot cards. She also prepared the Overview page, verified study location information and contributed to the team's GitHub workflow.</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-          </div>
+        
+        <!-- Ghufran -->
+         <div class="col-md-6">
+          <div class="sv-card no-pin">
+            <h3>Ghufran</h3>
+            <p>Ghufran developed the Study Spot Finder page,
+            implementing location searches, filters, and study spot cards. 
+            She also prepared the Overview page, verified study location 
+            information and contributed to the team's GitHub workflow.
+          </p>
         </div>
-
       </div>
     </div>
-  </main>
+    
+    <h3 class="mt-5 mb-3">Team Collaboration Experience</h3>
+    
+    
+    <p>
+    We communicated through WhatsApp and shared our work
+    through GitHub. Merge conflicts, inconsistent styling
+    and duplicated footer content highlighted the importance
+    of coordination. Supporting each other, exchanging
+    feedback and reviewing changes helped us integrate
+    individual contributions into one website.</p>
+  
+  </section>
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
        
 
 
