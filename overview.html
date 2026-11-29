@@ -923,8 +923,8 @@
       <li><span class="overview-id">FR3</span><span><strong>Navigation system:</strong> one shared navigation bar links all seven pages.</span></li>
       <li><span class="overview-id">FR4</span><span><strong>Login demo:</strong> a login window shows a welcome message (front-end only).</span></li>
       <li><span class="overview-id">FR5</span><span><strong>Theme switch:</strong> a moon/sun button changes between light and dark mode.</span></li>
-      <li><span class="overview-id">FR6</span><span><strong>Study planner:</strong> tools to plan study tasks.</span></li>
-      <li><span class="overview-id">FR7</span><span><strong>Focus tools:</strong> Pomodoro timer, Mood Matcher, Stress SOS and Break Generator.</span></li>
+      <li><span class="overview-id">FR6</span><span><strong>Study planner:</strong> study task planner, progress tracking, daily goals, deadline reminder and achievement badges.</span></li>
+      <li><span class="overview-id">FR7</span><span><strong>Focus tools:</strong> focus timer, study tasks, sticky notes, Bruno's Study Coach and Stress SOS.</span></li>
       <li><span class="overview-id">FR8</span><span><strong>Study spot finder:</strong> study spots in Bahrain that can be filtered by location, budget, noise level, Wi-Fi and power sockets.</span></li>
     </ul>
   </div>
@@ -981,6 +981,8 @@
                       <li>Daily Study Goals</li>
                       <li>Deadline Reminder</li>
                       <li>Achievements</li>
+                      <li>Study Smarter</li>
+
                     </ul>
                   </div>
                 </li>
@@ -996,6 +998,7 @@
                       <li>Sticky Notes</li>
                       <li>Bruno's Study Coach</li>
                       <li>Stress SOS</li>
+                      <li>Recharge Your Mind</li>
                     </ul>
                   </div>
                 </li>
@@ -1428,18 +1431,59 @@
             </ul>
           </section>
 
-          <!-- ===== 9. AI UTILIZATION PLAN (AMEENA supplies the text) ===== -->
-          <section class="tab-pane fade" id="s9" role="tabpanel" aria-labelledby="tab-s9" tabindex="0">
-            <h2>AI Utilization Plan</h2>
-            <p class="lead">How the team planned to use AI tools during the project.</p>
+          <!-- ===== 9. AI UTILIZATION PLAN ===== -->
+           <section class="tab-pane fade" id="s9" role="tabpanel" aria-labelledby="tab-s9" tabindex="0">
+            
+            <h2>AI <span class="circled">Utilization</span> Plan</h2>
+            
+            <p class="lead">How the team used artificial intelligence to support website development, design and research.</p>
+            
             <hr class="my-4">
+            
+            <p>AI was used as an assistant throughout the development of StudyVerse. The team reviewed, adapted and tested AI-generated code and design suggestions to ensure
+              they met the project requirements. AI also supported academic research and project documentation. Further details are available on the <a href="reflection-ai-report.html"> Reflection &amp; AI Report </a> page.</p>
+              
+              <h3 class="mt-4">Tools, Purpose and Expected Outcomes</h3>
+              
+              <div class="table-responsive">
+                <table class="table table-bordered overview-table align-middle">
+                  
+                  <thead>
+                    <tr>
+                      <th scope="col">AI Tool</th>
+                      <th scope="col">Purpose</th>
+                      <th scope="col">Expected Outcome</th>
+                    </tr>
+                  </thead>
+                  
+                  <tbody>
+                    <tr>
+                      <td>ChatGPT (OpenAI)</td>
+                      <td>Assist with HTML structure, CSS styling, JavaScript development, debugging and code simplification.</td>
+                      <td>Functional, responsive pages with understandable and maintainable code.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td>Claude (Anthropic)</td>
+                      <td>Support interactive features, theme switching, Bruno illustrations, achievement badges, study spot filters and atmosphere modes.</td>
+                      <td>Consistent visual designs and engaging interactive features.</td>
+                    </tr>
 
-            <!-- AMEENA: replace this box with the AI Utilization Plan text -->
-            <div class="overview-placeholder">
-              <p class="fs-4">AI utilization plan coming soon</p>
-              <p class="small">Text supplied by Ameena.</p>
-            </div>
-          </section>
+                    <tr>
+                      <td>Claude (Documentation)</td>
+                      <td>Provide guidance on Git, GitHub, project documentation and website structure.</td>
+                      <td>Well-organised documentation and improved team collaboration.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Perplexity AI</td>
+                      <td>Research effective study techniques, academic productivity, existing website features and student well-being.</td>
+                      <td>Research-supported study tips, relaxation activities and evaluation of existing features.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
 
           <!-- ===== 10. AI DOCUMENTATION TABLE (ALL members add their REAL rows) ===== -->
           <section class="tab-pane fade" id="s10" role="tabpanel" aria-labelledby="tab-s10" tabindex="0">
@@ -1460,31 +1504,226 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- ALL MEMBERS: copy this <tr> for every real AI use, then delete this placeholder row -->
+
+                  <!-- ===== AMEENA (Person 1) ===== -->
+                   <tr><td>ChatGPT (OpenAI)</td><td>Creating the Home page</td><td>I am developing an educational website called StudyVerse for university students. How can I create a professional and attractive home page using HTML5 and Bootstrap 5? I want a navigation bar, a hero section introducing the website, an about section, feature cards, a call-to-action section, and a registration form. The design should have a cozy study-desk theme.</td><td>A suggested home page structure using HTML5 sections and Bootstrap 5 components (hero, features, feature cards), with an example hero and features markup.</td><td>Used the structure as a starting point for home.html and adjusted the content, sections and styling to match the StudyVerse theme.</td></tr>
+                   <tr><td>Claude (Anthropic)</td><td>Showing a welcome message after registration</td><td>How can I create a welcome message that appears after a user successfully completes the registration form on my StudyVerse website using HTML and JavaScript? I want the message to welcome the user by their first name and confirm that their registration was successful. The message should only appear after all the required fields have been validated successfully.</td><td>A personalised success message, shown only after the form passes validation, that uses the first name entered in the form.</td><td>Connected the welcome message to the registration process in home.js so that the user receives confirmation after completing the form.</td></tr>
+                   <tr><td>Claude (Anthropic)</td><td>Creating dark mode and light mode</td><td>I want to add a dark mode and light mode feature to my StudyVerse website. How can I use JavaScript to switch between the two themes when the user clicks a button? I also want the selected theme to remain the same when the user moves between pages or refreshes the website. Can you show me how to use localStorage for this?</td><td>CSS variables for both themes and JavaScript that changes the theme when the button is clicked and saves the choice in localStorage.</td><td>Implemented the switch in nav.js and used CSS variables in styles.css for the background, text, cards and other design elements. The chosen theme is saved with localStorage.</td></tr>
+                   <tr><td>Claude (Anthropic)</td><td>Creating login and logout functionality</td><td>How can I create a simple login and logout system for my educational website using JavaScript? I want users to enter a username, see a welcome message after logging in, and have their username saved using localStorage so it remains after refreshing the page. I also want a logout button that removes the saved username. This is a front-end university project, so I do not need a real backend.</td><td>login() and logout() functions that save and remove the username in localStorage and show a welcome or goodbye notification.</td><td>Implemented the functions in auth.js. A welcome notification appears after login and the username is saved in the browser.</td></tr>
+                   <tr><td>Claude (Anthropic)</td><td>Creating an interactive navigation bar</td><td>How can I create an interactive navigation bar for my multi-page website? I want a highlighted circle to move smoothly around the navigation links when the user hovers over or selects a link. The circle should return to the active page link when the mouse leaves the navigation bar. I also want the navigation bar to work on different screen sizes.</td><td>JavaScript event listeners and CSS transitions that move a highlighted indicator to the hovered or focused link and back to the active page link.</td><td>Implemented the sliding indicator in nav.js and used CSS transitions in styles.css to make the movement smooth.</td></tr>
+                   <tr><td>ChatGPT (OpenAI)</td><td>Designing the shared website theme</td><td>How can I create a consistent CSS design for all pages of my StudyVerse educational website? I want a cozy study-desk appearance with cream backgrounds, brown text, mustard yellow accents, sage green details and sticky-note-style cards. I also want to use CSS variables so the colours can change when switching between light and dark mode.</td><td>Reusable CSS variables (background, surface, note, text, accent colours) and a sticky-note card class applied across the site.</td><td>Created the shared stylesheet to keep the design consistent on every page, and adjusted the colours and styling to match the final StudyVerse design.</td></tr>
+                   
+                   <!-- ===== ZAHRA (Person 2) ===== -->
+                    <tr><td>ChatGPT (OpenAI)</td><td>Building the Plan Your Studies page step by step (subtopic1.html)</td><td>Help me build my Plan Your Studies page (planner) for the StudyVerse project. Use my course materials and guide me step by step so that I write the code myself.</td><td>A learning plan and, section by section, the HTML for the introduction, the study planner form, the study progress tracker and the daily goals and deadline sections, using HTML5 and Bootstrap 5. A custom subject text box replaced a fixed subject dropdown at my request.</td><td>Wrote the code in VS Code myself, changed the subject field to free text, and finished the HTML before moving on to CSS and JavaScript.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Styling the planner and matching the site theme (planner.css)</td><td>The Add Task button is blue and does not match the design. Style the planner to match the StudyVerse theme.</td><td>CSS for a themed button, labels, inputs and cards that use the shared colour variables, after the shared styles.css was reviewed so the planner matches the existing design.</td><td>Added the rules to css/planner.css and adjusted them after testing in light and dark mode.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Making the planner interactive (planner.js)</td><td>Provide the JavaScript for the study planner: adding tasks with a name, subject and due date; completing and deleting tasks; a progress tracker; daily goals; a deadline reminder; and saving with localStorage.</td><td>A first version of planner.js that listens for the form submission, creates a status message with createElement, stores tasks in an array, updates the progress bar, calculates days remaining with Date objects and saves everything with localStorage. The comments were later rewritten in simple sentences at my request.</td><td>Pasted the code into js/planner.js, tested adding, completing and deleting tasks, and asked for simpler comments.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Choosing a dark-mode colour scheme</td><td>Suggest a dark-mode colour scheme for StudyVerse and show a visual representation of each option. Then suggest further alternatives, and later change the dark mode from purple to dark brown.</td><td>Four palettes with colour values: Midnight Lavender, Mocha Sage, Twilight Breeze and Forest Night. After I chose a dark brown theme, a warm coffee-inspired palette that keeps the handwritten fonts, grid background and sticky notes.</td><td>Compared the options, rejected the purple scheme and applied the dark brown palette.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Fixing the progress bar appearance</td><td>The progress bar shows small gaps at both ends even at 100%, and the description text above it looks cut off. Explain how to fix them.</td><td>A diagnosis that the gaps came from CSS, and CSS rules that remove the padding, clip the bar to the rounded container and colour the fill with the accent colour. The original sentence was restored in the HTML.</td><td>Added the CSS after the .stat-box rules and restored the full sentence in subtopic1.html.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Changing the planner layout to a dashboard</td><td>Change the layout of the Plan Your Studies page to a dashboard (Option A), and later to the progress-first layout (Option B).</td><td>Instructions to place the planner and task list in a left column and the goals and deadline in a right column using the Bootstrap grid, including the exact lines to change and a fix for a closing tag that was in the wrong place.</td><td>Followed the steps in subtopic1.html and tested the layout after each change.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Concept for an animated study buddy</td><td>Add a study pet that users can interact with, and that reacts (for example by popping balloons) when a task is completed or an achievement is earned. Provide a clear idea.</td><td>A concept for a character with a speech bubble that welcomes the user, gives random messages when clicked, celebrates completed tasks and unlocks achievements. The first idea was a cat named Mochi; the final character became the bear Bruno.</td><td>Chose to build the feature at the end of the project and replaced the cat with Bruno.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Reworking the Focus page: customisable timer, daily statistics and timer sound</td><td>On the Focus page: let the user set their own focus and break times; replace the opening &quot;How are you feeling today?&quot; section; add a notes box; show the tasks entered on the Planner page so they can be ticked off. Then add daily statistics and a timer sound switch.</td><td>A proposal for a dashboard layout and step-by-step code for custom focus and break durations, daily statistics (focus time, sessions and tasks completed), a Skip Break button, a timer-sound switch and a notification sound created with AudioContext.</td><td>Implemented each step in subtopic2.html, focus.css and focus.js, tested the statistics and sound, and reported what appeared after each step.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Connecting Focus tasks with the Planner</td><td>Make the tasks from the Planner page appear on the Focus page so that completing a task there updates the Planner.</td><td>Code that reuses the planner&#x27;s &quot;sv-tasks&quot; localStorage key, renders the tasks on the Focus page, saves a completed task back to localStorage and updates the statistics when tasks change in another tab (storage event).</td><td>Added the code to focus.js and ran six synchronisation tests between the two pages.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Sticky notes with add, edit and delete (Focus page)</td><td>Replace the plain notes box on the Focus page with sticky notes where the user can add several notes, edit them and delete them.</td><td>JavaScript that stores notes as an array in localStorage with rotating pastel colours, and CSS that lays the notes out in a responsive grid with a shadow and a slight tilt for each colour.</td><td>Replaced the old Study Notes code, added the CSS to focus.css, and reported a layout change so that it could be fixed step by step.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Bruno&#x27;s Study Coach and the floating study buddy (Focus page)</td><td>Make Bruno&#x27;s Study Coach functional, and connect the floating Bruno so that he welcomes the user, gives random messages, celebrates completed focus sessions and tasks, and reminds the user to relax during breaks. Make his messages depend on whether the timer is in focus or break mode.</td><td>A coach that gives advice and recommended focus and rest times for each choice, a floating buddy with random tips, celebrations after a focus session or a completed task, and different break tips while the timer is in break mode.</td><td>Added each part to focus.js and tested the four interactions.</td></tr>
+                    <tr><td>ChatGPT (OpenAI)</td><td>Fixing the confetti animation</td><td>Bruno does not drop confetti on the Focus page. Find the cause and fix it.</td><td>A diagnosis that the confetti pieces had no size, animation duration or delay, and a replacement launchConfetti() function that respects prefers-reduced-motion and builds 45 coloured pieces from theme variables.</td><td>Replaced the function in focus.js and tested the celebration again. Also changed the green task progress bar back to the mustard accent colour.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Reviewing the Plan Your Studies page for errors</td><td>Review subtopic1.html and planner.css against the project brief and the team README, and list any corrections needed (HTML structure, accessibility, theming).</td><td>A list of corrections: spelling errors, missing form-check-label classes, an extra closing &lt;div&gt; that broke the page container, counters that needed a dedicated class, a mistyped CSS value (1.5 rem), and unused CSS rules.</td><td>Applied the fixes manually in my own files and kept my original page structure and wording.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Checking my planner.js and fixing errors</td><td>Is my JavaScript correct? (I attached my planner.js after adding the new code.)</td><td>Found that part of the showDaysRemaining function had been placed inside the early-return block, which closed the function too early and made loose code run on page load (&quot;NaN days ago&quot;), plus duplicated lines. A corrected version of the function was provided.</td><td>Removed the duplicated lines, corrected the function myself and tested the deadline reminder again.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Study buddy, celebration animation and achievement badges</td><td>Suggest and implement a study buddy in the corner of the page, a celebration animation when a task is completed, and achievement badges that unlock as the user studies.</td><td>HTML, CSS and JavaScript for a buddy with a speech bubble and study tips, a confetti animation (disabled for users who prefer reduced motion), and six badges saved in localStorage.</td><td>Integrated the code into my page and files, tested each badge, and changed the buddy&#x27;s size and placement.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Designing the study buddy character</td><td>Propose alternative study buddy character designs that are friendly and suitable for the website&#x27;s hand-drawn style.</td><td>Several original SVG character options. The bear, Bruno, uses fixed fur colours and theme variables for the scarf and outlines.</td><td>Rejected the options I did not like, chose Bruno, and later made him bigger.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Improving the Plan page layout</td><td>Recommend a more effective layout for the planner page and explain the HTML changes needed.</td><td>Two layout sketches (a dashboard and a progress-first layout), a recommendation with reasons, and step-by-step HTML instructions.</td><td>Followed the dashboard idea but placed the progress section across the top, with the planner on the left and goals and deadline on the right.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Redesigning the Plan page introduction and adding Bruno</td><td>Redesign the introduction of the planner page to match the Home page hero, with text on the left and an illustration on the right. Later: add Bruno to this introduction.</td><td>Hero markup using the shared Bootstrap grid and two inline SVG illustrations (a clipboard scene, then Bruno planning his studies with a clipboard, clock, sticky note and pencil).</td><td>Used the structure and the Bruno illustration and linked the two buttons to the planner and progress sections.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Matching form controls to the site theme</td><td>Restyle the blue buttons and checkboxes so that they follow the site&#x27;s colour variables in both light and dark mode.</td><td>CSS rules for themed checkboxes, including the tick colour in dark mode, and a button class that matches the shared buttons.</td><td>Added the rules to planner.css and adjusted the dark-mode colour after the theme changed from purple to dark brown.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Checking page structure for unclosed or misplaced tags</td><td>Check the HTML structure of the Focus page and my planner page for unclosed or misplaced tags, and explain how to fix them.</td><td>Found a missing closing &lt;div&gt; on the Focus page that nested two sections in the wrong column, and one in my progress section, with the exact lines to change. Later checks of all pages found a leftover empty section, a stray closing tag and a duplicated id on the Study Spot Finder page.</td><td>Fixed my own page and the Focus page, and reported the Study Spot Finder issues to Ghufran.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Study Spot Finder hero illustration (Bruno in a cafe)</td><td>Create a hero for the Study Spot Finder page in the same style as my Plan hero. After the map option was rejected: design an illustration of Bruno drinking coffee and studying in a cafe.</td><td>An SVG of Bruno at a cafe desk with a laptop, coffee, window, hanging cafe sign and plant, plus HTML placing it in a two-column hero and fixes for its position, spacing and buttons.</td><td>Used the illustration and layout fixes in the page, and kept a single &quot;Find a Spot&quot; button.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Reviewing the Planning &amp; Design and Overview pages</td><td>Check whether the mockup/wireframe page and the Overview page are correct and complete.</td><td>A review listing what was complete and what was out of date: wireframes that no longer matched the built pages, requirements FR6 and FR7 that named features not on the pages, an empty AI Documentation table and AI Utilization Plan, and missing journey screenshots.</td><td>Shared the findings with the owners of those pages.</td></tr>
+                    <tr><td>Claude (Anthropic)</td><td>Writing the Reflection &amp; AI Report page</td><td>Help me build the reflection-ai-report page using the team&#x27;s AI documents, within 500 to 600 words, and make it visually more appealing.</td><td>A four-section page (Project Reflection, AI Utilization Report, Lessons Learned, Team Collaboration) of 576 words, with a responsive card layout that works in light and dark mode.</td><td>Provided the team facts, corrected the roles of the team members and will have each member check their own summary.</td></tr>
+                    
+                    <!-- ===== GHUFRAN (Person 4): copied from AI-Documentation-Ghufran.docx. -->
+                     <tr><td>Claude (Anthropic)</td><td>Getting started with Git, GitHub and VS Code, and understanding the Person 4 tasks</td><td>i need your help with my web group project, I&apos;ve never write a full code before and never used github before, my task is person4. tell me how to start and what to do step by step<br>how can i change my user name and password in git?</td><td>A step-by-step setup guide (install VS Code and Git, clone the repository, use Live Server, commit and push) and a breakdown of the Person 4 pages. It flagged that study.html looked like an extra, eighth page, and explained the &quot;Author identity unknown&quot; Git error.</td><td>I followed the steps on my own computer, set my Git name and email to fix the commit error, and decided myself when to commit and push.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>First draft of the overview.html content (project overview, requirements, design summary, AI table, ethics)</td><td>ok so i&apos;ll give you the project idea [Planning &amp; Design | StudyVerse] every thing is writen in this page (attached planning-design.html)</td><td>overview-main.html: ready-to-paste HTML for all 11 sections. Parts that depend on teammates were left as placeholders, and unverified facts were marked to be checked.</td><td>I decided to rebuild the page by hand instead of using this version (see the rebuild row). [TODO: say which sentences you rewrote in your own words]</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Learning how to think about and write code</td><td>teach me how you was thinking while writing the code what are the steps i need to follow to write such one?<br>what is the different between section and div?<br>these are the rules for the styles.css what they mean and how can i style the overview page?</td><td>Explanations of a step-by-step process (requirements, studying existing code, outline, building blocks, testing), the difference between section and div, and what the shared CSS rules mean.</td><td>No code was copied from these answers. I used them to understand the project and applied them when typing my own code.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Rebuilding the overview page by hand with step-by-step guidance (tables, colours, errors)</td><td>i want to do the overview page by my hands again, i just need your help in being with me step by step and guiding me<br>i want to change the background color to none, how?<br>how can i change the txt color inside the table from black to brown?<br>what is the error? (screenshot of my table code)</td><td>Small guided steps: the empty page skeleton, the first section, CSS variables for table background and text colour (--bs-table-bg, --bs-table-color), the fix for a table built with all labels in one row, and why my CSS did not apply.</td><td>I typed the code myself, tested it in the browser in light and dark mode, and fixed the errors found while testing.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Redesigning the overview page (layout ideas, side menu, content of the first panels)</td><td>i pasted the two tables in my page and parts of other members pages, i&apos;m not satisfied with my result i don&apos;t know what improvements can be applied, any suggestions?<br>it is not necessary to look like the design page i just want it to look professional and organized, do you have any ideas to help me?<br>no i didn&apos;t like this design</td><td>Improvement suggestions, four layout options with previews, and the chosen side-menu design (Bootstrap vertical pills) with the CSS and the content of the Project Overview, Requirement Analysis and Site Map panels.</td><td>I rejected the designs with many boxes and frames (&quot;too many boxes, too plain, too long&quot;) and chose the side-menu layout myself. I typed the code, adjusted the wording and tested it.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Planning the Study Spot Finder page (subtopic3.html)</td><td>ok now i want to start in the spot page, any ideas?<br>i can&apos;t start i don&apos;t have any idea for the page design i don&apos;t know what to do</td><td>Feature ideas matched to the page&apos;s TODO list (introduction, filters, cards, quiz, atmosphere modes), a build order, a layout sketch that reuses patterns from the other pages, and the HTML skeleton.</td><td>I chose which ideas to build and followed the build order step by step.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Spot data and spot cards (JavaScript list, card layout, images, verified values)</td><td>i don&apos;t like how the cards look, what can we change do you have any ideas? the wifi and the sockets maybe?<br>how can i put the images?<br>how replace the null values with real values?</td><td>A JavaScript list of spots, a function that builds the cards, Wi-Fi and sockets pills with check, cross and question marks, an image area, and instructions for adding images and replacing null values only with verified information.</td><td>I debugged problems with the browser Console and chose the final card design. [TODO: add anything else you changed]</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Filters for the study spots (location, budget, noise, Wi-Fi, power sockets)</td><td>i didn&apos;t like the filters, i want them looks like bottoms and the choices display once the mouse hover them<br>hmm no, it will be confusing for the user that the wifi and sockets are on and off and that the rest bottom looks like the rest of the filters, also the design is not nice because they&apos;re not the same color, fix these problems and add an &quot;apply&quot; bottom that apply the filters, and replace the filters title with a logo<br>i want every thing in the page to be aligned in the middle</td><td>Hover dropdown buttons built with CSS, JavaScript that filters the spots, an Apply button and a Reset link, a funnel icon drawn as an SVG, and centring rules.</td><td>I asked for three redesigns, rejected the checkbox and on/off versions, and kept the dropdown-button version with an Apply button. I also asked to go back to the version without a panel around the filters.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Hero picture, intro text and footer fix for the Study Spot Finder page</td><td>love it! now i&apos;m thinking to add a picture at the top of the page like the home page, how can i do that?<br>give me a short intro to the page<br>ok it fixed now but still don&apos;t match the footers in the other pages, why?</td><td>An original SVG illustration (map pin, laptop, books, coffee cup) that works in light and dark mode, a two-column hero section, two short intro texts, and an explanation of the footer problem (stray characters and an outdated copy).</td><td>I placed the illustration, adjusted the layout, fixed the footer so it matches the other pages and edited the intro text. [TODO: say how you changed the wording]</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Atmosphere modes (Library, Cafe, Home) that change the look of the page</td><td>ok now lets move to the mode part<br>now what do you suggest about the modes bottoms? i didn&apos;t like any results, maybe we shuld put them at the top? i don&apos;t know give me your opinion as a web developer<br>i didn&apos;t like the modes edges how can i fix it?<br>but now the cards are not effected by the modes change</td><td>A mode switch that writes a data-mode attribute, JavaScript for the buttons, CSS colour mixing for the page and the cards, a new position for the switch in the page header, soft fading edges, and troubleshooting steps.</td><td>I rejected two earlier placements and chose the page header myself, tested the three modes in the browser, and reported the problems I found.</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Researching real study spots in Bahrain for the cards and filters</td><td>this is a list of study spots in bahrain, i need their information that match my filters: (list of 24 places)</td><td>Web research with sources on the 24 places. 10 were identified with their area, a few had reported Wi-Fi or sockets, and the rest were not found or had no confirmed details. It produced spots-data.js with null for every unverified fact.</td><td>I do not use any value that is not confirmed. I check budget, noise, Wi-Fi and sockets myself on Google Maps and through a survey before changing a null. [TODO: write what you verified]</td></tr>
+                     <tr><td>Claude (Anthropic)</td><td>Survey to collect and verify spot information</td><td>i&apos;m thinking to create a form in order to collect the information i need for the spots and their filters, what do you think?<br>i want a question for uploading a photo<br>is there a list for the places in bahrain so i can copy it and paste it in the dropdown?<br>no i mean the regions, like manama</td><td>Advice on running the survey (anonymous, count only agreeing answers), the form questions, messages for students and cafes, a separate photo-upload form with a permission checkbox, and lists of places and areas in Bahrain for the dropdowns.</td><td>[TODO: describe the form you built, who you sent it to and how many answers you received]</td></tr>
+
+                     <!-- ===== PERPLEXITY AI DOCUMENTATION ===== -->
+                    <tr><td>Perplexity AI</td><td>Research effective study techniques</td><td>Research evidence-based study techniques that improve concentration, time management and academic productivity among university students. Provide reliable sources and references.</td><td>Research findings on active recall, spaced practice, structured breaks, goal setting and time management, supported by academic references.</td><td>Selected and simplified relevant study techniques for the Study Smarter section on the Plan Your Studies page.</td></tr>
+                    <tr><td>Perplexity AI</td><td>Evaluate existing productivity features</td><td>Evaluate the effectiveness of customizable focus timers, daily study goals, achievement badges and progress trackers in supporting university students' productivity. Support your findings with credible sources.</td><td>An evaluation of each feature, including its benefits, supporting evidence and limitations.</td><td>Used the findings to evaluate existing features and explain the purpose of customizable focus intervals.</td></tr>
+                    <tr><td>Perplexity AI</td><td>Research student well-being</td><td>Research practical stress management and relaxation techniques suitable for university students during study breaks. Recommend short activities that could be incorporated into an educational productivity website.</td><td>Recommendations for breathing exercises, stretching, mindfulness, walking and reflective activities, supported by academic references.</td><td>Selected suitable activities and adapted them into the Recharge Your Mind section while retaining the existing Stress SOS feature.</td></tr>
+                  
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          <!-- ===== 11. ETHICAL & LEGAL CONSIDERATIONS ===== -->
+          <section class="tab-pane fade" id="s11" role="tabpanel" aria-labelledby="tab-s11" tabindex="0">
+            
+            <h2>Ethical &amp; Legal Considerations</h2>
+            
+            <p class="lead">StudyVerse promotes responsible technology use, academic integrity, user privacy and respect for intellectual property.</p>
+            
+            <hr class="my-4">
+            
+            <!-- Copyright and Credits -->
+            <h3>Copyright and Credits</h3>
+            
+            <p>External resources and AI-generated content used throughout StudyVerse are acknowledged to respect intellectual property rights and maintain transparency.</p>
+            
+            <div class="table-responsive">
+              <table class="table table-bordered overview-table align-middle">
+                <thead>
                   <tr>
-                    <td colspan="5" class="text-center fst-italic">Rows coming soon from each team member.</td>
+                    <th>Asset</th>
+                    <th>Used In</th>
+                    <th>Source</th>
+                    <th>License / Permission</th>
+                  </tr>
+                </thead>
+                
+                <tbody>
+                  <tr>
+                    <td>Bootstrap 5</td>
+                    <td>All pages</td>
+                    <td><a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a></td>
+                    <td>MIT License</td>
+                  </tr>
+
+                  <tr>
+                    <td>Gaegu font</td>
+                    <td>All pages</td>
+                    <td><a href="https://fonts.google.com/specimen/Gaegu" target="_blank" rel="noopener">Google Fonts</a></td>
+                    <td>SIL Open Font License</td>
+                  </tr>
+
+                  <tr>
+                    <td>Patrick Hand font</td>
+                    <td>All pages</td>
+                    <td><a href="https://fonts.google.com/specimen/Patrick+Hand" target="_blank" rel="noopener">Google Fonts</a></td>
+                    <td>SIL Open Font License</td>
+                  </tr>
+
+                  <tr>
+                    <td>Hero illustrations</td>
+                    <td>Main website pages</td>
+                    <td>Claude (Anthropic) and ChatGPT (OpenAI)</td>
+                    <td>AI-generated; subject to respective AI tool terms</td>
+                  </tr>
+
+                  <tr>
+                    <td>Bruno study buddy and achievement badges</td>
+                    <td>Plan Your Studies, Focus &amp; Recharge</td>
+                    <td>Claude (Anthropic)</td>
+                    <td>AI-assisted design and development</td>
+                  </tr>
+
+                  <tr>
+                    <td>Study spot photographs</td>
+                    <td>Study Spot Finder</td>
+                    <td>Original sources identified through Google Images</td>
+                    <td>Used with permission from copyright holders</td>
+                  </tr>
+
+                  <tr>
+                    <td>Timer notification sound</td>
+                    <td>Focus &amp; Recharge</td>
+                    <td>Pixabay Sound Effects (proposed replacement)</td>
+                    <td>License to be confirmed upon selection</td>
+                  </tr>
+
+                  <tr>
+                    <td>Study techniques and relaxation research</td>
+                    <td>Plan Your Studies, Focus &amp; Recharge</td>
+                    <td>Academic research identified using Perplexity AI</td>
+                    <td>Paraphrased with references to original publications</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </section>
+            
+            <!-- Privacy and Safety -->
+            <h3 class="mt-4">Privacy and Safety</h3>
+            
+            <ul>
 
-          <!-- ===== 11. ETHICAL & LEGAL CONSIDERATIONS ===== -->
-          <section class="tab-pane fade" id="s11" role="tabpanel" aria-labelledby="tab-s11" tabindex="0">
-            <h2>Ethical &amp; Legal Considerations</h2>
-            <p class="lead">How StudyVerse respects other people's work and protects its users.</p>
-            <hr class="my-4">
-
-            <ul class="overview-reqs list-unstyled mb-0">
-              <li><span class="overview-id">E1</span><span><strong>Citing sources:</strong> any information taken from outside sources, such as details about study spots, is checked and its source is recorded.</span></li>
-              <li><span class="overview-id">E2</span><span><strong>Crediting images:</strong> every image used on a page is credited in that page's footer.</span></li>
-              <li><span class="overview-id">E3</span><span><strong>Documenting AI content:</strong> every use of AI is recorded in the AI Documentation table, including the prompt and the changes we made to the output.</span></li>
-              <li><span class="overview-id">E4</span><span><strong>No copying:</strong> the content and design are the team's own work. Bootstrap and Google Fonts are used under their free licences and credited in the footer.</span></li>
-              <li><span class="overview-id">E5</span><span><strong>Accurate information:</strong> study spot features such as Wi-Fi and power sockets are only marked as available once verified; anything unconfirmed is clearly shown as "not confirmed".</span></li>
-              <li><span class="overview-id">E6</span><span><strong>Validating input:</strong> the registration form checks every field before accepting it and shows clear error messages.</span></li>
-              <li><span class="overview-id">E7</span><span><strong>Minimal personal data:</strong> registration asks only for first name, last name, mobile number and email. The login is a front-end demo with no password, and nothing is sent to a server.</span></li>
+              <li>The registration form collects basic information, including first name, last name, mobile number and email address.</li>
+              
+              <li>Form validation is implemented to ensure that users enter information in the required format.</li>
+              
+              <li>StudyVerse is a front-end academic prototype and does not collect passwords or transmit personal information to a server.</li>
+              
+              <li>Study tasks, goals, sticky notes, progress and user preferences are stored locally in the user's browser using localStorage.</li>
+              
+              <li>Local storage is not encrypted and should not be used to store sensitive or confidential information.</li>
+              
+              <li>A future public version would require secure authentication, appropriate data protection measures and a privacy policy.</li>
+            
             </ul>
-          </section>
+            
+            <!-- Accessibility and Inclusivity -->
+            <h3 class="mt-4">Accessibility and Inclusivity</h3>
+            
+            <ul>
+              
+              <li>Semantic HTML elements are used to improve page structure and accessibility.</li>
+              
+              <li>Images include alternative text, and form fields have appropriate labels.</li>
+              
+              <li>Light and dark modes allow users to select their preferred visual appearance.</li>
+              
+              <li>Responsive layouts support desktop, tablet and mobile devices.</li>
+              
+              <li>Animations respect reduced-motion preferences where implemented.</li>
+            
+            </ul>
+            
+            <!-- Responsible AI and Academic Integrity -->
+            <h3 class="mt-4">Responsible AI and Academic Integrity</h3>
+            
+            <ul>
+              
+              <li>ChatGPT, Claude and Perplexity AI were used to support development, design, problem-solving and academic research.</li>
+              
+              <li>AI-generated code and content were reviewed, adapted and tested by team members before implementation.</li>
+              
+              <li>AI usage is documented in the AI Documentation section, including prompts, outputs and modifications.</li>
+              
+              <li>Team members are responsible for understanding the code and content included in the final website.</li>
+              
+              <li>External resources and AI-generated illustrations are acknowledged in the relevant website credits.</li>
+            </ul>
+            
+            <!-- Accuracy and Reliability -->
+            
+            <h3 class="mt-4">Accuracy and Reliability</h3>
+            
+            <ul>
+              
+              <li>Study spot information is checked using available sources to improve accuracy and reliability.</li>
+              
+              <li>Unconfirmed information about facilities, Wi-Fi and power sockets is identified rather than presented as fact.</li>
+              
+              <li>Study techniques and relaxation recommendations are supported by academic research, with links to the original publications.</li>
+              
+              <li>AI-generated research summaries are reviewed against their original sources to reduce misinformation.</li>
+            
+            </ul>
+            
+            <!-- Disclaimer -->
+             
+            <h3 class="mt-4">Disclaimer</h3>
+            
+            <p>StudyVerse is an educational website developed as part of the IT6012 Web Fundamentals group project at Bahrain Polytechnic.
+              The study and wellbeing recommendations are intended for general educational purposes and are not a substitute for professional
+              medical or mental health advice.</p>
+            
+            </section>
 
         </div>
       </div>
