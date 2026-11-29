@@ -18,7 +18,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Higher+Grounds+Cafe+Tubli+Bahrain",
-    image: "images/higher-grounds.jpg"
+    image: "images/higher-grounds.jpg",
+    offers:"Unipal"
   },
   {
     id: 2,
@@ -61,7 +62,7 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Innovation+Themes+and+Coffee+Galleria+Mall+Bahrain",
-    image: ""
+    image: "images/Innovation.png"
 
   },
   {
@@ -116,7 +117,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Think+Coffee+Zayed+Town+Bahrain",
-    image: ""
+    image: "images/think.png",
+    imagePos: "100% 40%",
 
   },
   {
@@ -156,7 +158,7 @@
     wifi: true,
     sockets: true,
     mode: "cafe",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Been+Cafe+Seef+Bahrain",
+    mapsUrl: "https://maps.app.goo.gl/RU74fcszhs4oGPVJ9",
     image: "images/hmmba2.jpg"
 
   },
@@ -169,7 +171,7 @@
     wifi: true,
     sockets: true,
     mode: "cafe",
-    mapsUrl: "https://maps.app.goo.gl/merVyThDyZji2D4NA",
+    mapsUrl: "https://maps.app.goo.gl/H5CTMBjovGhyJo5u9",
     image: "images/arena2.png",
     imagePos: "50% 75%",
 
@@ -183,8 +185,9 @@
     wifi: true,
     sockets: true,
     mode: "cafe",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Been+Cafe+Seef+Bahrain",
-    image: ""
+    mapsUrl: "https://maps.app.goo.gl/aCQ6uSJdHqsXjNis6",
+    image: "images/Roastery.png",
+    imagePos: "50% 75%",
 
   },
   {
@@ -196,8 +199,8 @@
     wifi: null,
     sockets: null,
     mode: "cafe",
-    mapsUrl: "https://maps.app.goo.gl/XTAJr1urXo6ocajZ7",
-    image: ""
+    mapsUrl: "https://maps.app.goo.gl/YEEWsPMXTSnhRKg37",
+    image: "images/goodness1.png"
 
   },
   {
@@ -210,7 +213,7 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/XTAJr1urXo6ocajZ7",
-    image: "images/hmmba2.jpg"
+    image: "images/goodness2.png"
 
   },
   {
@@ -262,7 +265,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/o7vE33cGZnuWECW3A",
-    image: "",
+    image: "images/sip2.png",
+    imagePos: "0% 80%"
     
   },
   {
@@ -275,7 +279,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/ExSoke7oKGSsxAD37",
-    image: "",
+    image: "images/higher-grounds.jpg",
+    imagePos: "0% 50%"
     
   },
   {
@@ -288,7 +293,7 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/5Re7VxLtGr9qLg9S7",
-    image: "",
+    image: "images/calla.png",
     
   },
   {
@@ -301,7 +306,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/yChrgsW8P2tPp7Fz8",
-    image: "",
+    image: "images/place2.png",
+    imagePos: "0% 20%"
     
   },
   {
@@ -314,8 +320,8 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/yChrgsW8P2tPp7Fz8",
-    image: "",
-    
+    image: "images/place.png",
+    imagePos: "0% 0%"
   },
   {
     id: 21,
@@ -327,7 +333,99 @@
     sockets: null,
     mode: "cafe",
     mapsUrl: "https://maps.app.goo.gl/4UYEVKZq8cbE7WLV9",
+    image: "images/snug.png",
+    
+  },
+  {
+    id: 22,
+    name: "Bianco Urban Kitchen",
+    location: "Isa Town",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: true,
+    sockets: true,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/62pQQjTU4mSaqPVt5",
+    image: "images/bianco.png",
+    imagePos: "0% 0%"
+  },
+  {
+    id: 23,
+    name: "Monet Cafe",
+    location: "Manama",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/DRkvEUb7pBrMk9GQ7",
+    image: "images/monet.png",
+    imagePos: "100% 100%"
+  },
+  {
+    id: 24,
+    name: "The Coffee Bean & Tea Leaf",
+    location: "Zayed Town",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/L34DReW4165ZX4NC8",
+    image: "images/bean.png",
+    
+  },
+  {
+    id: 25,
+    name: "The Coffee Bean & Tea Leaf",
+    location: "Riffa",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/vVeSQWV7BUvKnZzA8",
     image: "",
+    
+  },
+  {
+    id: 26,
+    name: "The Coffee Bean & Tea Leaf",
+    location: "Zallaq",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/4uxXaFumUZNDLPZT7",
+    image: "",
+    
+  },
+   {
+    id: 27,
+    name: "The Coffee Bean & Tea Leaf",
+    location: "Saar",
+    budget: "Moderately Priced",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/8R9gWN9wouw8eiEG6",
+    image: "",
+    
+  },
+  {
+    id: 28,
+    name: "% Arabica",
+    location: "Janabiya",
+    budget: "Budget riendly",
+    noise: 'Quiet',
+    wifi: null,
+    sockets: null,
+    mode: "cafe",
+    mapsUrl: "https://maps.app.goo.gl/ZWzzfv2dBD92Ehe8A",
+    image: "images/arabica.png",
+    imagePos: "100% 100%"
     
   },
 ];
@@ -483,7 +581,7 @@ const activeFilters = {
   noise: "all",
   wifi: "all",
   sockets: "all",
-  Offers:"all"
+  offers:"all"
 };
 
 const filterNames = {
@@ -492,7 +590,7 @@ const filterNames = {
   noise: "Noise",
   wifi: "Wi-Fi",
   sockets: "Power sockets",
-  Offers: "Offers"
+  offers: "Offers"
 };
 
 function updateFilterButtons() {
@@ -517,7 +615,7 @@ function applyFilters() {
 
   if (!isFiltered) {
     // Default view: back to the first 12 cards
-    currentList = allSpots;  // TEST: change to "spots" later
+    currentList = spots;  // TEST: change to "spots" later
     visibleCount = FIRST_BATCH;
   } else {
     // Filtered view: search only the real spots (no test copies), show every match
@@ -527,7 +625,7 @@ function applyFilters() {
       if (activeFilters.noise !== "all" && spot.noise !== activeFilters.noise) return false;
       if (activeFilters.wifi === "yes" && spot.wifi !== true) return false;
       if (activeFilters.sockets === "yes" && spot.sockets !== true) return false;
-      if (activeFilters.Offers ==="all" && spot.mode !== activeFilters.Offers) return false;
+      if (activeFilters.offers !== "all" && !(spot.offers || []).includes(activeFilters.offers)) return false;
       return true;
     });
   }
