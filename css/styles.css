@@ -121,6 +121,7 @@ a.sv-card:hover { transform: rotate(-1.2deg) translateY(-4px); }
 .hero-art .d-white { fill: var(--surface); } .hero-art .d-note { fill: var(--accent); stroke: none; } .hero-art .d-red { fill: var(--pop); stroke: none; }
 .section { padding: 4rem 0; }
 .section-alt { background: var(--surface-2); border-block: 3px dashed var(--ink-line); }
+.reg-form .invalid-feedback { min-height: 1.6rem; font-size: 1.05rem; }   /* reserved space: error text appearing must not push the button away */
 .reg-form .form-label { font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; color: var(--ink-line); margin-bottom: .1rem; }
 .reg-form .form-control { font-family: var(--font-body); font-size: 1.2rem; background: var(--surface); color: var(--text); border: 3px solid var(--edge); border-radius: var(--blob-sm); padding: .45rem .9rem; }
 .reg-form .form-control::placeholder { color: var(--muted); opacity: .65; }
@@ -165,5 +166,14 @@ a.sv-card:hover { transform: rotate(-1.2deg) translateY(-4px); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: .95rem; color: var(--muted); }
 .footer-bottom p { color: var(--muted); }
 .footer-credits { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+
+/* ---------- Saved registrations table (home page) ---------- */
+.reg-count { display: inline-block; min-width: 2rem; padding: 0 .6rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; text-align: center; vertical-align: middle; }
+.reg-wrap { background: var(--surface); border: 3px solid var(--edge); border-radius: var(--blob-sm); box-shadow: var(--shadow); padding: .5rem 1rem; }
+.reg-wrap:has(table[hidden]) { display: none; }
+.reg-table { --bs-table-bg: transparent; --bs-table-color: var(--text); --bs-table-border-color: var(--ink-line); margin: 0; font-size: 1.05rem; }
+.reg-table th { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--ink-line); white-space: nowrap; }
+.reg-table td { vertical-align: middle; overflow-wrap: anywhere; }
+.btn-outline-brand.btn-sm { font-size: 1.15rem; padding: .1rem .9rem; box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
