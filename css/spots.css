@@ -296,3 +296,13 @@
   white-space: nowrap;
   opacity: .7;
 }
+
+/* offer badge (Unipal, Beanz, Siply...) */
+.spot-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: bold;
+  color: var(--on-accent);
+  background: var(--accent);
+}
