@@ -196,6 +196,56 @@
       font-size: 1.4rem;
       font-weight: 700;
     }
+      .mockup-gallery {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+      .mockup-scroller {
+      display: flex;
+      align-items: flex-start;      /* cards keep their own height, not stretched */
+      gap: 1.2rem;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 1.2rem .4rem 1.4rem;
+    }
+
+    .design-page .mockup-slide {
+      flex: 0 0 min(340px, 80%);    /* smaller cards: change 340px as you like */
+      height: auto;                 /* overrides .design-card { height: 100% } */
+      scroll-snap-align: center;
+      margin: 0;
+    }
+
+    /* The window: the picture is cropped to this height and scrolls inside it */
+    .mockup-frame {
+      height: 380px;                /* how much of the picture shows at once */
+      overflow-y: auto;
+      overflow-x: hidden;
+      border: 2px solid var(--edge);
+      border-radius: 12px;
+      background: var(--surface);
+      scrollbar-width: thin;
+    }
+
+    .mockup-frame img {
+      display: block;
+      width: 100%;
+      height: auto;                 /* full-length picture, so it can scroll */
+    }
+
+    .mockup-frame:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .mockup-frame { height: 320px; }
+    }
+
   </style>
 </head>
 
@@ -260,26 +310,7 @@
   <main id="main" class="section design-page">
     <div class="container">
 
-      <!-- 1. DESIGN INTRODUCTION -->
-      <section class="design-section" aria-labelledby="designIntro">
-        <p class="eyebrow">Behind the Design</p>
-        <h2 id="designIntro">Our Design Approach</h2>
-
-        <p class="design-lead">
-          StudyVerse is a student-focused website designed to make
-          studying more organized, productive and enjoyable.
-          Our design combines practical study tools with a cozy,
-          hand-drawn desk theme.
-        </p>
-
-        <p>
-          We use sticky-note cards, soft colors, handwritten fonts,
-          clear headings and consistent navigation. The aim is to
-          create a welcoming experience where students can plan
-          their work, improve their focus and explore study spots
-          in Bahrain.
-        </p>
-      </section>
+     
 
       <!-- 2. SITEMAP -->
       <section class="design-section" aria-labelledby="sitemapTitle">
@@ -324,248 +355,107 @@
         </div>
       </section>
 
-      <!-- 3. LOW-FIDELITY WIREFRAMES -->
-      <section class="design-section" aria-labelledby="wireframesTitle">
-        <h2 id="wireframesTitle">Low-Fidelity Wireframes</h2>
+    <!-- 3. LOW-FIDELITY WIREFRAMES -->
+<section class="design-section" aria-labelledby="wireframesTitle">
+  <h2 id="wireframesTitle">Low-Fidelity Wireframes</h2>
 
-        <p>
-          These simplified wireframes show the planned arrangement
-          of content for all seven StudyVerse pages.
-          They focus on structure rather than final visual details.
-        </p>
+  <p>
+    These simplified wireframes show the planned arrangement
+    of content for StudyVerse pages.
+    They focus on structure rather than final visual details.
+  </p>
 
-        <div class="row g-4">
+  <div class="mockup-gallery">
+    <button type="button" class="btn btn-brand mockup-arrow mock-prev" aria-label="Previous wireframe">&larr;</button>
 
-          <!-- Home -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>1. Home Page</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Welcome / Hero Section
-                </div>
-                <div class="design-box">Website Introduction</div>
-                <div class="design-box">Study Feature Cards</div>
-                <div class="design-box">Registration Form</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
+    <div class="mockup-scroller" tabindex="0" aria-label="Wireframe images, scroll sideways">
+
+      <!-- Home -->
+      <article class="sv-card design-card mockup-slide">
+        <h3>1. Home Page</h3>
+        <div class="mockup-frame" tabindex="0" aria-label="Home page wireframe, scroll to see the whole page">
+          <img src="images/homewireframe.png.png" alt="Home page wireframe">
+        </div>
+      </article>
+
+      <!-- Planner -->
+      <article class="sv-card design-card mockup-slide">
+        <h3>2. Plan Your Studies</h3>
+        <div class="mockup-frame" tabindex="0" aria-label="Plan Your Studies wireframe, scroll to see the whole page">
+          <img src="images/topic1wireframe.png" alt="Plan Your Studies wireframe">
+        </div>
+      </article>
+
+      <!-- Focus -->
+      <article class="sv-card design-card mockup-slide">
+        <h3>3. Focus &amp; Recharge</h3>
+        <div class="mockup-frame" tabindex="0" aria-label="Study Spot Finder wireframe, scroll to see the whole page">
+          <img src="" alt="Focus &amp; Recharge wireframe">
+        </div>
+      </article>
+
+      <!-- Spots -->
+      <article class="sv-card design-card mockup-slide">
+        <h3>4. Study Spot Finder</h3>
+        <div class="mockup-frame" tabindex="0" aria-label="Study Spot Finder wireframe, scroll to see the whole page">
+          <img src="images/topic3wireframe.png" alt="Study Spot Finder wireframe">
+        </div>
+      </article>
+
+    </div>
+
+    <button type="button" class="btn btn-brand mockup-arrow mock-next" aria-label="Next wireframe">&rarr;</button>
+  </div>
+
+    <!-- 4. HIGH-FIDELITY MOCKUPS -->
+    <section class="design-section" aria-labelledby="mockupsTitle">
+      <h2 id="mockupsTitle">High-Fidelity Mockup Concepts</h2>
+
+      <p>
+        The following styled mockups illustrate how the
+        Focus &amp; Recharge page is intended to appear
+        on desktop and mobile screens.
+      </p>
+
+      <div class="mockup-gallery">
+        <button type="button" class="btn btn-brand mockup-arrow" id="mockPrev" aria-label="Previous mockup">&larr;</button>
+
+        <div class="mockup-scroller" id="mockScroller" tabindex="0" aria-label="Mockup images, scroll sideways">
+
+          <article class="sv-card design-card mockup-slide">
+          <h3>1. Home Page</h3>
+          <div class="mockup-frame" tabindex="0" aria-label="Home page mockup, scroll to see the whole page">
+            <img src="images/StudyVerse Home website.png" alt="Home page mockup">
           </div>
+        </article>
 
-          <!-- Planner -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>2. Plan Your Studies</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Page Heading
-                </div>
-                <div class="design-box">Study Planner</div>
-                <div class="design-box">Planning Tools</div>
-                <div class="design-box">Study Information</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
+          <article class="sv-card design-card mockup-slide">
+          <h3>2. Plan Your Studies</h3>
+          <div class="mockup-frame" tabindex="0" aria-label="Home page mockup, scroll to see the whole page">
+            <img src="images/StudyVerse Plan Your Studies website.png" alt="Plan Your Studies page mockup">
           </div>
+        </article>
 
-          <!-- Focus -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>3. Focus & Recharge</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Focus & Recharge Heading
-                </div>
-                <div class="row g-2">
-                  <div class="col-7">
-                    <div class="design-box">Pomodoro Timer</div>
-                  </div>
-                  <div class="col-5">
-                    <div class="design-box">Mood Matcher</div>
-                  </div>
-                </div>
-                <div class="row g-2">
-                  <div class="col-6">
-                    <div class="design-box">Stress SOS</div>
-                  </div>
-                  <div class="col-6">
-                    <div class="design-box">Break Generator</div>
-                  </div>
-                </div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
+          <article class="sv-card design-card mockup-slide">
+          <h3>3. Focus & Recharge</h3>
+          <div class="mockup-frame" tabindex="0" aria-label="Home page mockup, scroll to see the whole page">
+            <img src="images/Focus & Recharge website (1).png" alt="Focus & Recharge page mockup">
           </div>
+        </article>
 
-          <!-- Spots -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>4. Study Spot Finder</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Study Spot Finder Heading
-                </div>
-                <div class="design-box">Study Spot Cards</div>
-                <div class="design-box">Spot Information</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
-          </div>
+          <article class="sv-card design-card mockup-slide">
+            <h3>4. Study Spot Finder</h3>
+            <div class="mockup-frame" tabindex="0" aria-label="Home page mockup, scroll to see the whole page">
+            <img src="" alt="Study Spot Finder page mockup">
+          </div>          </article>
 
-          <!-- Planning -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>5. Planning & Design</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Design Introduction
-                </div>
-                <div class="design-box">Sitemap & Wireframes</div>
-                <div class="design-box">Desktop & Mobile Mockups</div>
-                <div class="design-box">Style Guide & Decisions</div>
-                <div class="design-box">Responsive Design</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Reflection -->
-          <div class="col-md-6">
-            <article class="sv-card design-card">
-              <h3>6. Reflection & AI Report</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Reflection Introduction
-                </div>
-                <div class="design-box">Project Reflection</div>
-                <div class="design-box">AI Tools Documentation</div>
-                <div class="design-box">Lessons Learned</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Overview -->
-          <div class="col-md-12">
-            <article class="sv-card design-card">
-              <h3>7. Overview</h3>
-              <div class="design-diagram">
-                <div class="design-box">Navigation Bar</div>
-                <div class="design-box design-box-large">
-                  Project Overview
-                </div>
-                <div class="design-box">Project Goals & Requirements</div>
-                <div class="design-box">Sitemap & Design Summary</div>
-                <div class="design-box">Responsive & AI Overview</div>
-                <div class="design-box">Footer</div>
-              </div>
-            </article>
-          </div>
+          <!-- To add more images, copy one <article> block and change the title, src and alt -->
 
         </div>
-      </section>
 
-      <!-- 4. HIGH-FIDELITY MOCKUPS -->
-      <section class="design-section" aria-labelledby="mockupsTitle">
-        <h2 id="mockupsTitle">High-Fidelity Mockup Concepts</h2>
-
-        <p>
-          The following styled mockups illustrate how the
-          Focus & Recharge page is intended to appear
-          on desktop and mobile screens.
-        </p>
-
-        <div class="row g-4">
-
-          <!-- Desktop -->
-          <div class="col-lg-7">
-            <article class="sv-card design-card">
-              <h3>Desktop Mockup</h3>
-
-              <div class="mock-screen">
-                <div class="mock-nav">
-                  StudyVerse | Home | Plan | Focus | Spots
-                </div>
-
-                <div class="mock-title">Focus & Recharge</div>
-
-                <div class="row g-2">
-                  <div class="col-7">
-                    <div class="mock-feature">
-                      <h4>Pomodoro Timer</h4>
-                      <strong>25:00</strong>
-                      <span class="mock-button">Start</span>
-                    </div>
-                  </div>
-
-                  <div class="col-5">
-                    <div class="mock-feature">
-                      <h4>Mood Matcher</h4>
-                      <p class="mb-0">Choose a mood</p>
-                    </div>
-                  </div>
-
-                  <div class="col-6">
-                    <div class="mock-feature">Stress SOS</div>
-                  </div>
-
-                  <div class="col-6">
-                    <div class="mock-feature">Break Generator</div>
-                  </div>
-                </div>
-
-                <div class="mock-footer mt-2">
-                  StudyVerse Footer
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Mobile -->
-          <div class="col-lg-5">
-            <article class="sv-card design-card">
-              <h3>Mobile Mockup</h3>
-
-              <div class="mock-screen mock-mobile">
-                <div class="mock-nav">
-                  StudyVerse | Menu
-                </div>
-
-                <div class="mock-title">Focus & Recharge</div>
-
-                <div class="mock-feature">
-                  <h4>Pomodoro Timer</h4>
-                  <strong>25:00</strong>
-                  <span class="mock-button">Start</span>
-                </div>
-
-                <div class="mock-feature">
-                  Mood Matcher
-                </div>
-
-                <div class="mock-feature">
-                  Stress SOS
-                </div>
-
-                <div class="mock-feature">
-                  Break Generator
-                </div>
-
-                <div class="mock-footer">
-                  Footer
-                </div>
-              </div>
-            </article>
-          </div>
-
-        </div>
-      </section>
+        <button type="button" class="btn btn-brand mockup-arrow" id="mockNext" aria-label="Next mockup">&rarr;</button>
+      </div>
+    </section>
 
       <!-- 5. COLOR PALETTE -->
       <section class="design-section" aria-labelledby="colorsTitle">
@@ -1176,6 +1066,29 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/nav.js"></script>
+  <script>
+  (function () {
+    var scroller = document.getElementById('mockScroller');
+    if (!scroller) return;
+    function step() { return scroller.clientWidth * 0.8; }
+    document.getElementById('mockPrev').addEventListener('click', function () {
+      scroller.scrollBy({ left: -step() });
+    });
+    document.getElementById('mockNext').addEventListener('click', function () {
+      scroller.scrollBy({ left: step() });
+    });
+  })();
+    document.querySelectorAll('.mockup-gallery').forEach(function (gallery) {
+    var scroller = gallery.querySelector('.mockup-scroller');
+    var prev = gallery.querySelector('.mock-prev');
+    var next = gallery.querySelector('.mock-next');
+    if (!scroller || !prev || !next) return;
+
+    function step() { return scroller.clientWidth * 0.8; }
+    prev.addEventListener('click', function () { scroller.scrollBy({ left: -step() }); });
+    next.addEventListener('click', function () { scroller.scrollBy({ left: step() }); });
+  });
+</script>
   <script src="js/auth.js"></script>
 </body>
 </html>
