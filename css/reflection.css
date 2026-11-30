@@ -1,0 +1,81 @@
+.ref-menu {
+      --bs-nav-pills-link-active-bg: var(--accent);
+      --bs-nav-pills-link-active-color: var(--on-accent);
+      --bs-nav-link-color: var(--text);
+      --bs-nav-link-hover-color: var(--text);
+      gap: .35rem;
+    }
+
+    .ref-menu .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-align: left;
+      font-family: "Gaegu", cursive;
+      font-size: 1.2rem;
+      border-radius: 12px;
+    }
+
+    .ref-num {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--note);
+      border: 2px solid var(--edge);
+      border-radius: 50%;
+    }
+
+    .ref-content p {
+      max-width: none;
+    }
+
+    .ref-content .sv-card {
+      height: 100%;
+    }
+
+    .ref-content .sv-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-quote {
+      border-left: 6px solid var(--accent-2);
+      padding: .4rem 0 .4rem 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .ref-table {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--text);
+      --bs-table-border-color: var(--edge);
+    }
+
+    .ref-table th {
+      background: var(--note);
+      color: var(--text);
+      font-weight: normal;
+    }
+
+    @media (min-width: 768px) {
+      .ref-content {
+        padding-left: 2rem;
+        border-left: 2px dashed var(--edge);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .ref-menu {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: .5rem;
+      }
+
+      .ref-menu .nav-link {
+        white-space: nowrap;
+      }
+    }

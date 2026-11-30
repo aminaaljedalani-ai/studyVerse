@@ -11,6 +11,25 @@
         if (el) el.addEventListener(evt, fn);
     }
 
+    // Safely load saved data
+    function loadData(key, fallback) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            
+            if (data === null) {
+                return fallback;
+            }
+            
+            if (Array.isArray(fallback) && !Array.isArray(data)) {
+                return fallback;
+            }
+            
+            return data;
+        } catch {
+            return fallback;
+        }
+    }
+
     // ---------- Pomodoro Timer ----------
 
     const display = $("timerDisplay");
@@ -49,7 +68,7 @@
     }
 
     // Load saved statistics
-    let dailyStats = JSON.parse(localStorage.getItem("sv-focus-stats"));
+    let dailyStats = loadData("sv-focus-stats", null);
 
     if (!dailyStats || dailyStats.date !== getToday()) {
         dailyStats = {
@@ -71,7 +90,7 @@
         $("dailyFocusTime").textContent = minutes + " min";
         $("dailySessions").textContent = dailyStats.sessions;
 
-        const tasks = JSON.parse(localStorage.getItem("sv-tasks")) || [];
+        const tasks = loadData("sv-tasks", []);
         let completed = 0;
 
         for (let i = 0; i < tasks.length; i++) {
@@ -203,7 +222,7 @@
     const stickyNotesBoard = $("stickyNotesBoard");
     const notesStatus = $("notesStatus");
 
-    let stickyNotes = JSON.parse(localStorage.getItem("sv-sticky-notes")) || [];
+    let stickyNotes = loadData("sv-sticky-notes", []);
 
     const noteColors = [
         "note-yellow",
@@ -470,8 +489,9 @@
 
     // Switch to the next session
     function endSession() {
-        stopTimer();
-        playTimerSound();
+    stopTimer();
+    lockSettings(false);
+    playTimerSound();
 
         if (currentMode === "Focus") {
             dailyStats.sessions++;
@@ -537,15 +557,17 @@
         timerStatus.textContent = "Timer reset. Ready when you are!";
     });
 
-    // Skip break button
+    // Skip break button 
     on("skipBreak", "click", function () {
         if (currentMode === "Break") {
             setMode("Focus");
+            lockSettings(false);
             timerStatus.textContent = "Break skipped. Ready to focus again?";
-
+            
             if (autoStart.checked) {
                 startTimer();
             }
+        
         }
     });
 

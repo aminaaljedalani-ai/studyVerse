@@ -36,8 +36,15 @@ taskForm.noValidate = true; // This allows the form to display our own error mes
 // localStorage can only store text, so the array is saved as text with JASON.stringify()
 // and turned back into an array with JSON.parse()
 let tasks = [];
-if(localStorage.getItem("sv-tasks") !== null){
-   tasks = JSON.parse(localStorage.getItem("sv-tasks"));
+
+try {
+   tasks = JSON.parse(localStorage.getItem("sv-tasks")) || [];
+
+   if (!Array.isArray(tasks)) {
+      tasks = [];
+   }
+} catch {
+   tasks = [];
 }
 
 
@@ -448,5 +455,6 @@ deadlineDate.addEventListener("change", showDaysRemaining);
 
 loadGoals();
 renderTasks();
+checkBadges(false);
 renderBadges();
 buddySay("Hi! I'm Bruno, your study buddy. Click me for a tip!", false);
