@@ -245,6 +245,54 @@
     @media (max-width: 767px) {
       .mockup-frame { height: 320px; }
     }
+    .responsive-row {
+      display: flex;
+      align-items: flex-start;       /* devices line up at the top, like your example */
+      gap: 1.5rem;
+    }
+
+    .responsive-device {
+      margin: 0;
+      min-width: 0;
+    }
+
+    /* Sizes shrink from desktop to mobile */
+    .responsive-desktop { flex: 5 1 0; }
+    .responsive-tablet  { flex: 3 1 0; }
+    .responsive-mobile  { flex: 2 1 0; }
+
+    .device-frame {
+      padding: 6px;
+      background: var(--edge);       /* dark "device" frame */
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .device-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .responsive-device figcaption {
+      margin-top: .7rem;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .responsive-device figcaption strong {
+      display: block;
+      font-family: "Gaegu", cursive;
+      font-size: 1.3rem;
+    }
+
+    /* On phones the three devices stack */
+    @media (max-width: 767px) {
+      .responsive-row { flex-direction: column; }
+      .responsive-device { flex: none; width: 100%; }
+      .responsive-mobile { max-width: 220px; }   /* keep the phone narrow */
+    }
 
   </style>
 </head>
@@ -321,37 +369,9 @@
         </p>
 
         <div class="sv-card">
-          <div class="design-diagram">
-            <div class="design-box design-box-large">
-              StudyVerse
-            </div>
-
-            <div class="design-arrow" aria-hidden="true">↓</div>
-
-            <div class="row g-2">
-              <div class="col-md-4">
-                <div class="design-box">1. Home</div>
-              </div>
-              <div class="col-md-4">
-                <div class="design-box">2. Plan Your Studies</div>
-              </div>
-              <div class="col-md-4">
-                <div class="design-box">3. Focus & Recharge</div>
-              </div>
-              <div class="col-md-4">
-                <div class="design-box">4. Study Spot Finder</div>
-              </div>
-              <div class="col-md-4">
-                <div class="design-box">5. Planning & Design</div>
-              </div>
-              <div class="col-md-4">
-                <div class="design-box">6. Reflection & AI Report</div>
-              </div>
-              <div class="col-md-12">
-                <div class="design-box">7. Overview</div>
-              </div>
-            </div>
-          </div>
+          <img src="images/sitemap.png"
+              alt="StudyVerse sitemap: four website pages and three project documents"
+              class="img-fluid">
         </div>
       </section>
 
@@ -382,7 +402,7 @@
       <article class="sv-card design-card mockup-slide">
         <h3>2. Plan Your Studies</h3>
         <div class="mockup-frame" tabindex="0" aria-label="Plan Your Studies wireframe, scroll to see the whole page">
-          <img src="images/topic1wireframe.png" alt="Plan Your Studies wireframe">
+          <img src="images/topic1-wireframe.jpeg" alt="Plan Your Studies wireframe">
         </div>
       </article>
 
@@ -390,7 +410,7 @@
       <article class="sv-card design-card mockup-slide">
         <h3>3. Focus &amp; Recharge</h3>
         <div class="mockup-frame" tabindex="0" aria-label="Study Spot Finder wireframe, scroll to see the whole page">
-          <img src="" alt="Focus &amp; Recharge wireframe">
+          <img src="images/topic2-wireframe.jpeg" alt="Focus &amp; Recharge wireframe">
         </div>
       </article>
 
@@ -446,7 +466,7 @@
           <article class="sv-card design-card mockup-slide">
             <h3>4. Study Spot Finder</h3>
             <div class="mockup-frame" tabindex="0" aria-label="Home page mockup, scroll to see the whole page">
-            <img src="" alt="Study Spot Finder page mockup">
+            <img src="images/Spot-Finder-mockup .png" alt="Study Spot Finder page mockup">
           </div>          </article>
 
           <!-- To add more images, copy one <article> block and change the title, src and alt -->
@@ -900,74 +920,45 @@
           tablet and mobile screens using Bootstrap 5
           and CSS media queries.
         </p>
+        <div class="sv-card responsive-shots">
+      <div class="responsive-row">
 
-        <div class="row g-4">
-
-          <div class="col-md-4">
-            <article class="sv-card design-card">
-              <h3>Desktop</h3>
-              <p>
-                Larger screens use multi-column layouts
-                to display tools side by side.
-              </p>
-
-              <p>
-                Example: the Pomodoro Timer and
-                Mood Matcher share one row.
-              </p>
-            </article>
+        <figure class="responsive-device responsive-desktop">
+          <div class="device-frame">
+            <img src="images/desktop.jpeg" alt="StudyVerse home page on a desktop screen">
           </div>
+          <figcaption>
+            <strong>Desktop (1440px)</strong>
+            Larger screens use multi-column layouts to display tools side by side.
+            Example: the Pomodoro Timer and Mood Matcher share one row.
+          </figcaption>
+        </figure>
 
-          <div class="col-md-4">
-            <article class="sv-card design-card">
-              <h3>Tablet</h3>
-              <p>
-                Grid columns adjust to available width.
-                Spacing and cards remain readable.
-              </p>
-
-              <p>
-                Bootstrap classes such as
-                <code>col-md-6</code> help organize content.
-              </p>
-            </article>
+        <figure class="responsive-device responsive-tablet">
+          <div class="device-frame">
+            <img src="images/ipad.jpeg" alt="StudyVerse home page on a tablet screen">
           </div>
+          <figcaption>
+            <strong>Tablet (768px)</strong>
+            Grid columns adjust to available width. Spacing and cards remain readable.
+            Bootstrap classes such as <code>col-md-6</code> help organize content.
+          </figcaption>
+        </figure>
 
-          <div class="col-md-4">
-            <article class="sv-card design-card">
-              <h3>Mobile</h3>
-              <p>
-                Cards stack vertically, navigation
-                collapses into a menu and large
-                elements scale down.
-              </p>
-
-              <p>
-                Media queries adjust spacing
-                and typography for smaller screens.
-              </p>
-            </article>
+        <figure class="responsive-device responsive-mobile">
+          <div class="device-frame">
+            <img src="images/iphone.jpeg" alt="StudyVerse home page on a mobile screen">
           </div>
+          <figcaption>
+            <strong>Mobile (393px)</strong>
+            Cards stack vertically, navigation collapses into a menu and large elements scale down.
+            Media queries adjust spacing and typography for smaller screens.
+          </figcaption>
+        </figure>
 
-        </div>
-
-        <div class="sv-card mt-4">
-          <h3>Bootstrap Grid and Media Queries</h3>
-
-          <p>
-            The Bootstrap <code>container</code>,
-            <code>row</code>, <code>col-md-6</code>
-            and <code>col-lg-7</code> classes organize
-            content responsively.
-          </p>
-
-          <p>
-            CSS media queries such as
-            <code>@media (max-width: 767px)</code>
-            allow us to adjust padding, typography
-            and layouts on narrow screens.
-          </p>
-        </div>
+      </div>
+    </div>
+        
       </section>
 
       <!-- 10. ACCESSIBILITY -->
